@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: jalsetu
+      POSTGRES_USER: jalsetu
+      POSTGRES_PASSWORD: change-me-in-production
+    ports:
+      - "5432:5432"
+    volumes:
+      - jalsetu_pgdata:/var/lib/postgresql/data
+      - ./backend/schema_postgis.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://jalsetu:change-me-in-production@db:5432/jalsetu
+      SECRET_KEY: change-me-in-production-min-32-characters
+      CORS_ORIGINS: http://localhost:5173,http://localhost:3000
+      TRANSLATION_PROVIDER: none
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+
+volumes:
+  jalsetu_pgdata:

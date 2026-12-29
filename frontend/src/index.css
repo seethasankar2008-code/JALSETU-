@@ -1,0 +1,135 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --jal-deep: #123b63;
+  --jal-ocean: #1677b8;
+  --jal-aqua: #31b7ce;
+  --jal-ice: #f4f8fb;
+  --jal-surface: #ffffff;
+  --jal-navy: #183047;
+  --jal-slate: #66788a;
+  --jal-border: #dce6f0;
+  --jal-ok: #157347;
+  --jal-warn: #b45309;
+  --jal-danger: #b42318;
+}
+
+html {
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+  background-color: var(--jal-ice);
+  color: var(--jal-navy);
+}
+
+html[lang='ta'] {
+  font-family: 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--jal-ice);
+  color: var(--jal-navy);
+}
+
+/* Visible accessible focus ring across all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--jal-ocean);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  background: var(--jal-deep);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Subtle water-contour background pattern for hero header only */
+.hero-water-grid {
+  background-color: #123b63;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(49, 183, 206, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(22, 119, 184, 0.28), transparent 42%);
+}
+
+/* Consistent Lucide icon defaults */
+.lucide {
+  stroke-width: 1.75;
+}
+
+/* Leaflet map container hygiene */
+.leaflet-container {
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+  z-index: 1;
+}
+
+/* Native dialog styling */
+dialog.jal-dialog {
+  border: 1px solid var(--jal-border);
+  border-radius: 10px;
+  padding: 0;
+  max-width: 540px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 20px 50px rgba(18, 59, 99, 0.22);
+  color: var(--jal-navy);
+}
+dialog.jal-dialog::backdrop {
+  background: rgba(18, 59, 99, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+/* Prevent body scroll under open native modal dialog */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Reduced motion preference respected globally */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean restrained tables */
+.jal-table th {
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--jal-slate);
+  background-color: #f8fafc;
+}
+html[lang='ta'] .jal-table th {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+
+/* Mobile preview shell constraint */
+.preview-mobile-frame {
+  max-width: 390px;
+  margin: 0 auto;
+  border-left: 1px solid var(--jal-border);
+  border-right: 1px solid var(--jal-border);
+  box-shadow: 0 0 0 9999px rgba(18, 59, 99, 0.06);
+  min-height: 100vh;
+}
