@@ -133,3 +133,22 @@ html[lang='ta'] .jal-table th {
   box-shadow: 0 0 0 9999px rgba(18, 59, 99, 0.06);
   min-height: 100vh;
 }
+
+/* Subtle monsoon hero glass surface & vision scan sweep */
+.monsoon-hero-surface {
+  background:
+    linear-gradient(155deg, #0b2642 0%, #123b63 45%, #165e8c 100%);
+}
+.monsoon-glass-panel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(205, 240, 252, 0.22);
+  backdrop-filter: blur(8px);
+}
+@keyframes vision-scan-sweep {
+  0% { transform: translateY(0%); opacity: 0.2; }
+  50% { transform: translateY(95%); opacity: 0.9; }
+  100% { transform: translateY(0%); opacity: 0.2; }
+}
+.vision-scan-bar {
+  animation: vision-scan-sweep 2.1s ease-in-out infinite;
+}

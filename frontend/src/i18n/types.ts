@@ -459,6 +459,27 @@ export interface Dictionary {
     viewReport: string;
     printReport: string;
   };
+  monsoon: {
+    heroSubtitleTagline: string;
+    heroSupportText: string;
+    explorePlatform: string;
+    weatherLabel: string;
+    demoModeNote: string;
+    rainOn: string;
+    rainOff: string;
+    reducedMotionNote: string;
+    modes: Record<string, string>;
+    waterSurfaceHint: string;
+    aquiferTitle: string;
+    aquiferSubtitle: string;
+    aquiferTopsoil: string;
+    aquiferAlluvial: string;
+    aquiferRock: string;
+    aquiferWaterTable: string;
+    aquiferRechargeShaft: string;
+    aquiferExtraction: string;
+    aquiferLegendDashed: string;
+  };
   footer: {
     tagline: string;
     sdgNote: string;

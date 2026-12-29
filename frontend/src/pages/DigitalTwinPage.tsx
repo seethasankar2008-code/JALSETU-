@@ -25,6 +25,7 @@ import {
   ProvenanceBadge,
   SectionHeader,
 } from '../components/ui';
+import { AquiferCrossSection } from '../components/monsoon/AquiferCrossSection';
 
 const PRESETS: Record<string, {
   rainfall_change_pct: number;
@@ -278,8 +279,17 @@ export const DigitalTwinPage: React.FC = () => {
           </button>
         </section>
 
-        {/* Charts + Recommendations */}
+        {/* Charts + Aquifer Visualization + Recommendations */}
         <div className="lg:col-span-8 space-y-5 min-w-0">
+          {simResult && (
+            <AquiferCrossSection
+              rainfallChangePct={params.rainfall_change_pct}
+              rechargeBoostPct={params.recharge_intervention_pct}
+              extractionChangePct={params.gw_extraction_change_pct}
+              baselineGwDepthM={twinData?.model?.baseline_gw_depth_m ?? 11.2}
+              simulatedGwDepthM={ss?.final_gw_depth_m ?? twinData?.model?.baseline_gw_depth_m ?? 11.2}
+            />
+          )}
           {simResult && (
             <>
               <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card">

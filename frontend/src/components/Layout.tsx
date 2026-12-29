@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
+  Cloud,
+  CloudDrizzle,
+  CloudLightning,
+  CloudRain,
   Droplets,
+  Eye,
+  EyeOff,
   Globe,
   LogIn,
   LogOut,
@@ -9,15 +15,18 @@ import {
   Monitor,
   ShieldCheck,
   Smartphone,
+  Sun,
   UserCheck,
   X,
 } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
+import { useMonsoon, type WeatherMode } from '../context/MonsoonContext';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { lang, setLang, t } = useI18n();
   const { user, logout } = useAuth();
+  const { enabled: rainEnabled, toggleEnabled: toggleRain, mode: weatherMode, setMode: setWeatherMode, reducedMotion } = useMonsoon();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobilePreview, setMobilePreview] = useState(false);
@@ -56,7 +65,39 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-jal-aqua" aria-hidden="true" />
               <span className="truncate">{t.softwareOnlyBanner}</span>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {/* Interactive Weather Atmosphere Demo Control (clearly labeled Demo) */}
+              <div className="inline-flex items-center gap-1 rounded border border-white/20 bg-white/10 px-1.5 py-0.5">
+                {weatherMode === 'clear' && <Sun className="h-3 w-3 text-amber-200 shrink-0" aria-hidden="true" />}
+                {weatherMode === 'cloudy' && <Cloud className="h-3 w-3 text-sky-100 shrink-0" aria-hidden="true" />}
+                {weatherMode === 'light_rain' && <CloudDrizzle className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
+                {weatherMode === 'heavy_rain' && <CloudRain className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
+                {weatherMode === 'monsoon' && <CloudLightning className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
+                <select
+                  aria-label={`${t.monsoon.weatherLabel} (${t.monsoon.demoModeNote})`}
+                  value={weatherMode}
+                  onChange={(e) => setWeatherMode(e.target.value as WeatherMode)}
+                  className="bg-transparent text-[11px] font-medium text-white focus:outline-none cursor-pointer"
+                >
+                  {(['clear', 'cloudy', 'light_rain', 'heavy_rain', 'monsoon'] as WeatherMode[]).map((m) => (
+                    <option key={m} value={m} className="text-jal-deep bg-white">
+                      {t.monsoon.modes[m]} ({t.monsoon.demoModeNote})
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={toggleRain}
+                  disabled={reducedMotion}
+                  title={reducedMotion ? t.monsoon.reducedMotionNote : (rainEnabled ? t.monsoon.rainOff : t.monsoon.rainOn)}
+                  aria-label={rainEnabled ? t.monsoon.rainOff : t.monsoon.rainOn}
+                  aria-pressed={rainEnabled}
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-white/95 hover:bg-white/20 disabled:opacity-50"
+                >
+                  {rainEnabled ? <Eye className="h-3 w-3" aria-hidden="true" /> : <EyeOff className="h-3 w-3" aria-hidden="true" />}
+                </button>
+              </div>
+
               {/* Presentation viewport preview switch */}
               <div className="hidden lg:inline-flex items-center rounded border border-white/20 bg-white/10 p-0.5" role="group" aria-label="Preview viewport">
                 <button

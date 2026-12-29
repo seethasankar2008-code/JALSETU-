@@ -372,6 +372,11 @@ export const VisionLabPage: React.FC = () => {
                   alt={sampleLabel || 'Selected water sample'}
                   className="aspect-[4/3] w-full object-contain bg-slate-950"
                 />
+                {analyzing && (
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden bg-jal-deep/20">
+                    <div className="vision-scan-bar h-1 w-full bg-gradient-to-r from-transparent via-jal-aqua to-transparent shadow-[0_0_16px_rgba(49,183,206,0.9)]" />
+                  </div>
+                )}
                 <div className="absolute top-2 right-2">
                   <button
                     type="button"

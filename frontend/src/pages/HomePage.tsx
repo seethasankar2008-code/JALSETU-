@@ -14,6 +14,7 @@ import { useI18n } from '../i18n';
 import { apiFetch } from '../lib/api';
 import { formatNumber } from '../lib/format';
 import { InfoBanner, MetricStat, ProvenanceBadge, SafePhoto } from '../components/ui';
+import { InteractiveWaterSurface } from '../components/monsoon/InteractiveWaterSurface';
 
 interface PhotoCredit {
   file: string;
@@ -40,47 +41,54 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      {/* Restrained Civic-Tech Hero with real verified Chembarambakkam aerial photo */}
-      <section className="hero-water-grid text-white border-b border-jal-deep">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 lg:grid-cols-12 lg:py-16">
+      {/* Cinematic Indian Monsoon Hero with real verified Chembarambakkam photo & interactive water surface */}
+      <section className="monsoon-hero-surface text-white border-b border-jal-deep relative overflow-hidden">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-12 lg:grid-cols-12 lg:py-16 relative z-10">
           <div className="lg:col-span-7 space-y-5 min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-sky-50">
               <Waves className="h-3.5 w-3.5 text-jal-aqua shrink-0" aria-hidden="true" />
               <span>{t.home.heroEyebrow}</span>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[42px] leading-[1.15]">
-              {t.home.heroTitle}
-            </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-sky-100/95 leading-relaxed">
-              {t.home.heroSubtitle}
-            </p>
+            <div className="space-y-2">
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-[54px] leading-[1.08]">
+                {t.appName}
+              </h1>
+              <p className="text-base sm:text-lg font-semibold tracking-[0.14em] text-jal-aqua uppercase">
+                {t.monsoon.heroSubtitleTagline}
+              </p>
+            </div>
+            <div className="monsoon-glass-panel rounded-lg p-4 max-w-2xl">
+              <p className="text-sm sm:text-base text-sky-50/95 leading-relaxed">
+                {t.monsoon.heroSupportText}
+              </p>
+            </div>
             <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href="#platform-overview"
+                className="inline-flex items-center gap-2 rounded-md bg-jal-aqua px-5 py-2.5 text-sm font-semibold text-jal-deep hover:bg-sky-200 transition-colors"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>{t.monsoon.explorePlatform}</span>
+              </a>
               <Link
                 to="/report"
-                className="inline-flex items-center gap-2 rounded-md bg-jal-aqua px-4 py-2.5 text-sm font-semibold text-jal-deep hover:bg-sky-200 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
               >
                 <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                 <span>{t.home.ctaReport}</span>
               </Link>
               <Link
-                to="/gis"
-                className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-              >
-                <MapIcon className="h-4 w-4" aria-hidden="true" />
-                <span>{t.home.ctaExploreGis}</span>
-              </Link>
-              <Link
-                to="/digital-twin"
+                to="/vision"
                 className="inline-flex items-center gap-2 rounded-md border border-white/35 bg-transparent px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
               >
                 <Activity className="h-4 w-4" aria-hidden="true" />
-                <span>{t.home.ctaDigitalTwin}</span>
+                <span>{t.nav.visionLab}</span>
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-lg border border-white/20 bg-jal-deep shadow-elevated">
+            <figure className="overflow-hidden rounded-lg border border-white/25 bg-jal-deep shadow-elevated">
               <SafePhoto
                 src="/images/chembarambakkam-aerial.jpg"
                 alt={lang === 'ta'
@@ -95,9 +103,15 @@ export const HomePage: React.FC = () => {
             </figure>
           </div>
         </div>
+
+        {/* Interactive ripple water surface along the base of the hero */}
+        <InteractiveWaterSurface
+          className="h-24 w-full border-t border-white/15"
+          hintText={t.monsoon.waterSurfaceHint}
+        />
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-10 space-y-12">
+      <div id="platform-overview" className="mx-auto max-w-7xl px-4 py-10 space-y-12">
         {/* Live DB-backed metrics with explicit provenance badges */}
         <section aria-label="Platform metrics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <MetricStat
