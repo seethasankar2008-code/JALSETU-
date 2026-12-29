@@ -79,7 +79,7 @@ export const AquiferCrossSection: React.FC<AquiferCrossSectionProps> = ({
 
       // Sky band (monsoon atmospheric backdrop)
       const sky = ctx.createLinearGradient(0, 0, 0, 92);
-      sky.addColorStop(0, '#123B63');
+      sky.addColorStop(0, '#164A75');
       sky.addColorStop(1, '#2B6E99');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, w, 92);
@@ -171,7 +171,7 @@ export const AquiferCrossSection: React.FC<AquiferCrossSectionProps> = ({
       const bx = Math.min(w - 75, w * 0.78);
       ctx.fillStyle = '#334155';
       ctx.fillRect(bx - 7, 62, 14, h - 78);
-      ctx.fillStyle = '#123B63';
+      ctx.fillStyle = '#164A75';
       ctx.fillRect(bx - 16, 56, 32, 10);
 
       // Upward extraction arrows / pulses
@@ -209,7 +209,7 @@ export const AquiferCrossSection: React.FC<AquiferCrossSectionProps> = ({
   }, [rainfallChangePct, rechargeBoostPct, extractionChangePct, baselineGwDepthM, simulatedGwDepthM, reducedMotion, t, lang]);
 
   return (
-    <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-2.5">
+    <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-bold text-jal-deep">{t.monsoon.aquiferTitle}</h3>

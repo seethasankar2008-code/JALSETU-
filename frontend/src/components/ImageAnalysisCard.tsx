@@ -11,7 +11,7 @@ export const ImageAnalysisCard: React.FC<{ assessments: AIAssessmentItem[] }> = 
   return (
     <div className="space-y-4">
       {/* Mandatory scientific warning wherever visual screening is shown */}
-      <div className="rounded-lg border border-red-300 bg-red-50/85 p-3.5 text-red-950">
+      <div className="rounded-md border border-red-300 bg-red-50/85 p-3.5 text-red-950">
         <div className="flex items-start gap-2.5">
           <FlaskConical className="h-5 w-5 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
           <div className="space-y-1 text-xs leading-relaxed">
@@ -22,7 +22,7 @@ export const ImageAnalysisCard: React.FC<{ assessments: AIAssessmentItem[] }> = 
       </div>
 
       {assessments.map((a) => (
-        <div key={a.id} className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-3">
+        <div key={a.id} className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-2 border-b border-jal-border pb-2.5">
             <div className="flex items-center gap-2">
               <Cpu className="h-4 w-4 text-jal-ocean shrink-0" aria-hidden="true" />

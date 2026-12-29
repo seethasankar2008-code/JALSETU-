@@ -57,7 +57,7 @@ export const HomePage: React.FC = () => {
                 {t.monsoon.heroSubtitleTagline}
               </p>
             </div>
-            <div className="monsoon-glass-panel rounded-lg p-4 max-w-2xl">
+            <div className="monsoon-glass-panel rounded-md p-4 max-w-2xl">
               <p className="text-sm sm:text-base text-sky-50/95 leading-relaxed">
                 {t.monsoon.heroSupportText}
               </p>
@@ -88,7 +88,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-lg border border-white/25 bg-jal-deep shadow-elevated">
+            <figure className="overflow-hidden rounded-md border border-white/25 bg-jal-deep shadow-elevated">
               <SafePhoto
                 src="/images/chembarambakkam-aerial.jpg"
                 alt={lang === 'ta'
@@ -162,9 +162,9 @@ export const HomePage: React.FC = () => {
             ].map((p) => {
               const Icon = p.icon;
               return (
-                <div key={p.to} className="rounded-lg border border-jal-border bg-white p-5 shadow-card flex flex-col justify-between gap-4">
+                <div key={p.to} className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-jal-ice border border-jal-border text-jal-ocean">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-jal-ice border border-jal-border text-jal-ocean">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <h3 className="text-base font-semibold text-jal-deep">{p.title}</h3>
@@ -181,7 +181,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Connected Decision Pipeline */}
-        <section className="rounded-lg border border-jal-border bg-white p-6 shadow-card space-y-4">
+        <section className="rounded-md border border-jal-border bg-jal-card p-6 shadow-card space-y-4">
           <h2 className="text-lg font-bold text-jal-deep">{t.home.pipelineTitle}</h2>
           <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
             {t.home.pipelineSteps.map((step, i) => (
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
 
         {/* Pilot Context + Integrity Notice */}
         <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2.5">
+          <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-jal-deep">{t.home.pilotTitle}</h2>
               <ProvenanceBadge status="verified_reference" />
@@ -224,7 +224,7 @@ export const HomePage: React.FC = () => {
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {galleryItems.map((img) => (
-                <figure key={img.file} className="overflow-hidden rounded-lg border border-jal-border bg-white shadow-card flex flex-col">
+                <figure key={img.file} className="overflow-hidden rounded-md border border-jal-border bg-jal-card shadow-card flex flex-col">
                   <SafePhoto
                     src={`/images/${img.file}`}
                     alt={lang === 'ta' ? img.alt_ta : img.alt_en}

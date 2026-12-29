@@ -46,7 +46,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 grid grid-cols-1 gap-6 md:grid-cols-5">
-      <div className="md:col-span-3 rounded-lg border border-jal-border bg-white p-6 shadow-card space-y-5">
+      <div className="md:col-span-3 rounded-md border border-jal-border bg-jal-card p-6 shadow-card space-y-5">
         <div className="flex items-center gap-2.5">
           {mode === 'login' ? <LogIn className="h-5 w-5 text-jal-ocean" /> : <UserPlus className="h-5 w-5 text-jal-ocean" />}
           <h1 className="text-xl font-bold text-jal-deep">
@@ -115,7 +115,7 @@ export const LoginPage: React.FC = () => {
                   id="auth-lang"
                   value={prefLang}
                   onChange={(e) => setPrefLang(e.target.value as 'en' | 'ta')}
-                  className="w-full rounded-md border border-jal-border px-3 py-2 text-sm bg-white"
+                  className="w-full rounded-md border border-jal-border px-3 py-2 text-sm bg-jal-card"
                 >
                   <option value="en">English</option>
                   <option value="ta">தமிழ்</option>
@@ -147,7 +147,7 @@ export const LoginPage: React.FC = () => {
       </div>
 
       {/* Demo Credentials Card */}
-      <div className="md:col-span-2 rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3 h-fit">
+      <div className="md:col-span-2 rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3 h-fit">
         <div className="flex items-center gap-2 text-sm font-bold text-jal-deep">
           <KeyRound className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
           <h2>{t.auth.demoCardTitle}</h2>
@@ -167,7 +167,7 @@ export const LoginPage: React.FC = () => {
                   setEmail(acc.email);
                   setPassword(acc.pass);
                 }}
-                className="shrink-0 rounded border border-jal-ocean/40 bg-white px-2.5 py-1 text-[11px] font-semibold text-jal-ocean hover:bg-sky-50"
+                className="shrink-0 rounded border border-jal-ocean/40 bg-jal-card px-2.5 py-1 text-[11px] font-semibold text-jal-ocean hover:bg-jal-secondary"
               >
                 {t.auth.useDemo}
               </button>

@@ -103,7 +103,7 @@ export const AdminPortal: React.FC = () => {
             aria-selected={tab === k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-white border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
+            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-jal-card border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
           >
             {lbl}
           </button>
@@ -128,11 +128,11 @@ export const AdminPortal: React.FC = () => {
 
           {tab === 'users' && (
             <div className="space-y-5">
-              <form onSubmit={createUser} className="grid grid-cols-1 gap-3 rounded-lg border border-jal-border bg-white p-4 shadow-card sm:grid-cols-5">
+              <form onSubmit={createUser} className="grid grid-cols-1 gap-3 rounded-md border border-jal-border bg-jal-card p-4 shadow-card sm:grid-cols-5">
                 <input required type="text" placeholder={t.auth.fullNameLabel} value={newUser.full_name} onChange={(e) => setNewUser((p) => ({ ...p, full_name: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 text-xs" />
                 <input required type="email" placeholder={t.auth.emailLabel} value={newUser.email} onChange={(e) => setNewUser((p) => ({ ...p, email: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 text-xs" />
                 <input required minLength={8} type="password" placeholder={t.auth.passwordLabel} value={newUser.password} onChange={(e) => setNewUser((p) => ({ ...p, password: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 text-xs" />
-                <select value={newUser.role_code} onChange={(e) => setNewUser((p) => ({ ...p, role_code: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 text-xs bg-white">
+                <select value={newUser.role_code} onChange={(e) => setNewUser((p) => ({ ...p, role_code: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 text-xs bg-jal-card">
                   <option value="officer">{t.auth.roleOfficer}</option>
                   <option value="authority">{t.auth.roleAuthority}</option>
                   <option value="citizen">{t.auth.roleCitizen}</option>
@@ -143,7 +143,7 @@ export const AdminPortal: React.FC = () => {
                 </button>
               </form>
 
-              <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+              <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
                 <table className="jal-table w-full text-left text-xs">
                   <thead className="border-b border-jal-border">
                     <tr>
@@ -175,7 +175,7 @@ export const AdminPortal: React.FC = () => {
           )}
 
           {tab === 'sources' && (
-            <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+            <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
               <table className="jal-table w-full text-left text-xs">
                 <thead className="border-b border-jal-border">
                   <tr>
@@ -198,7 +198,7 @@ export const AdminPortal: React.FC = () => {
           )}
 
           {tab === 'audit' && (
-            <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+            <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
               <table className="jal-table w-full text-left text-xs">
                 <thead className="border-b border-jal-border">
                   <tr>
@@ -225,7 +225,7 @@ export const AdminPortal: React.FC = () => {
           {tab === 'config' && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {config.map((c) => (
-                <div key={c.key} className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-1.5 text-xs">
+                <div key={c.key} className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-1.5 text-xs">
                   <div className="font-mono font-bold text-jal-deep">{c.key}</div>
                   <div className="text-jal-slate">{c.description}</div>
                   <pre className="rounded bg-jal-ice p-2 font-mono text-[11px] overflow-x-auto">{JSON.stringify(c.value_json, null, 2)}</pre>

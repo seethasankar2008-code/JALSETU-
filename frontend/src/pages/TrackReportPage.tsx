@@ -67,7 +67,7 @@ export const TrackReportPage: React.FC = () => {
           e.preventDefault();
           lookup(code, token);
         }}
-        className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4"
+        className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4"
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
@@ -121,7 +121,7 @@ export const TrackReportPage: React.FC = () => {
 
       {report && (
         <div className="space-y-6">
-          <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4">
+          <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-jal-border pb-3">
               <div>
                 <div className="font-mono text-lg font-bold text-jal-deep">{report.tracking_code}</div>
@@ -144,7 +144,7 @@ export const TrackReportPage: React.FC = () => {
                     type="button"
                     disabled={translating}
                     onClick={() => handleTranslate('en')}
-                    className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-navy hover:bg-sky-100"
+                    className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-navy hover:bg-jal-sidebar"
                   >
                     <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.track.translateBtnEn}</span>
@@ -153,7 +153,7 @@ export const TrackReportPage: React.FC = () => {
                     type="button"
                     disabled={translating}
                     onClick={() => handleTranslate('ta')}
-                    className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-navy hover:bg-sky-100"
+                    className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-navy hover:bg-jal-sidebar"
                   >
                     <Languages className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.track.translateBtnTa}</span>
@@ -196,7 +196,7 @@ export const TrackReportPage: React.FC = () => {
 
           {/* Priority rationale & timeline */}
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+            <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
               <h2 className="text-sm font-bold text-jal-deep">{t.track.timelineTitle}</h2>
               <ol className="space-y-3 border-l-2 border-jal-border pl-4">
                 {report.history.map((h) => (
@@ -211,7 +211,7 @@ export const TrackReportPage: React.FC = () => {
               </ol>
             </div>
 
-            <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+            <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
               <h2 className="text-sm font-bold text-jal-deep">{t.track.priorityBreakdownTitle}</h2>
               <ul className="space-y-2 text-xs">
                 {report.priority_rationale_json.map((f, i) => (

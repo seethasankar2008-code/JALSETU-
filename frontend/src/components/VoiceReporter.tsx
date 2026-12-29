@@ -101,7 +101,7 @@ export const VoiceReporter: React.FC<VoiceReporterProps> = ({ language, onTransc
   };
 
   return (
-    <div className="rounded-lg border border-jal-border bg-jal-ice/80 p-3.5 space-y-2">
+    <div className="rounded-md border border-jal-border bg-jal-ice/80 p-3.5 space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-semibold text-jal-deep">{t.report.voiceTitle}</div>
         <div className="flex flex-wrap items-center gap-2">
@@ -124,7 +124,7 @@ export const VoiceReporter: React.FC<VoiceReporterProps> = ({ language, onTransc
           <button
             type="button"
             onClick={readAloud}
-            className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-white px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-slate-50"
+            className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-jal-card px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-jal-secondary"
           >
             <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.report.voiceReadAloud}</span>

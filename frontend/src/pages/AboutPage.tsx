@@ -19,18 +19,18 @@ export const AboutPage: React.FC = () => {
       <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2">
+        <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2">
           <h2 className="text-base font-bold text-jal-deep">{t.about.visionTitle}</h2>
           <p className="text-sm text-jal-slate leading-relaxed">{t.about.visionBody}</p>
         </div>
-        <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2">
+        <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2">
           <div className="flex items-center gap-2 text-jal-deep">
             <ShieldCheck className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
             <h2 className="text-base font-bold">{t.about.softwareOnlyTitle}</h2>
           </div>
           <p className="text-sm text-jal-slate leading-relaxed">{t.about.softwareOnlyBody}</p>
         </div>
-        <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2">
+        <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2">
           <div className="flex items-center gap-2 text-jal-deep">
             <Layers className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
             <h2 className="text-base font-bold">{t.about.sharedArchTitle}</h2>
@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
       {/* Data Sources Table */}
       <section className="space-y-3">
         <h2 className="text-lg font-bold text-jal-deep">{t.about.dataSourcesTitle}</h2>
-        <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+        <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
           <table className="jal-table w-full text-left text-xs">
             <caption className="sr-only">{t.about.dataSourcesTitle}</caption>
             <thead className="border-b border-jal-border">
@@ -77,7 +77,7 @@ export const AboutPage: React.FC = () => {
         <h2 className="text-lg font-bold text-jal-deep">{t.about.imageCreditsTitle}</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {credits.map((c) => (
-            <div key={c.file} className="overflow-hidden rounded-lg border border-jal-border bg-white shadow-card flex flex-col">
+            <div key={c.file} className="overflow-hidden rounded-md border border-jal-border bg-jal-card shadow-card flex flex-col">
               <SafePhoto
                 src={`/images/${c.file}`}
                 alt={lang === 'ta' ? c.alt_ta : c.alt_en}

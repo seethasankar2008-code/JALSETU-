@@ -12,14 +12,14 @@ export const HowItWorksPage: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {t.howItWorks.steps.map((s) => (
-          <div key={s.title} className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2">
+          <div key={s.title} className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2">
             <h2 className="text-base font-bold text-jal-deep">{s.title}</h2>
             <p className="text-sm text-jal-slate leading-relaxed">{s.desc}</p>
           </div>
         ))}
       </div>
 
-      <section className="rounded-lg border border-jal-border bg-white p-6 shadow-card space-y-4">
+      <section className="rounded-md border border-jal-border bg-jal-card p-6 shadow-card space-y-4">
         <div>
           <h2 className="text-lg font-bold text-jal-deep">{t.howItWorks.demoFlowTitle}</h2>
           <p className="text-xs text-jal-slate mt-1">{t.howItWorks.demoFlowSubtitle}</p>
@@ -37,7 +37,7 @@ export const HowItWorksPage: React.FC = () => {
             <span>{t.nav.report}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          <Link to="/digital-twin" className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-ice px-4 py-2 text-xs font-semibold text-jal-deep hover:bg-sky-100">
+          <Link to="/digital-twin" className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-ice px-4 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-sidebar">
             <span>{t.nav.digitalTwin}</span>
           </Link>
         </div>

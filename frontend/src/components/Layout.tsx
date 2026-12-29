@@ -52,35 +52,35 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     : null;
 
   return (
-    <div className={mobilePreview ? 'bg-slate-200 min-h-screen' : 'min-h-screen flex flex-col bg-jal-ice'}>
+    <div className={mobilePreview ? 'bg-jal-sidebar min-h-screen' : 'min-h-screen flex flex-col bg-jal-ice'}>
       <div className={mobilePreview ? 'preview-mobile-frame bg-jal-ice flex flex-col' : 'min-h-screen flex flex-col'}>
         <a href="#main-content" className="skip-link">
           {t.skipToContent}
         </a>
 
-        {/* Software-Only honesty bar */}
-        <div className="bg-jal-deep text-white/95 border-b border-white/10">
+        {/* Clean, professional light-blue Software-Only Mode banner */}
+        <div className="bg-jal-sidebar text-jal-navy border-b border-jal-border">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11px]">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-jal-aqua" aria-hidden="true" />
-              <span className="truncate">{t.softwareOnlyBanner}</span>
+            <div className="flex items-center gap-2 min-w-0">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-jal-deep" aria-hidden="true" />
+              <span className="font-medium truncate">{t.softwareOnlyBanner}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {/* Interactive Weather Atmosphere Demo Control (clearly labeled Demo) */}
-              <div className="inline-flex items-center gap-1 rounded border border-white/20 bg-white/10 px-1.5 py-0.5">
-                {weatherMode === 'clear' && <Sun className="h-3 w-3 text-amber-200 shrink-0" aria-hidden="true" />}
-                {weatherMode === 'cloudy' && <Cloud className="h-3 w-3 text-sky-100 shrink-0" aria-hidden="true" />}
-                {weatherMode === 'light_rain' && <CloudDrizzle className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
-                {weatherMode === 'heavy_rain' && <CloudRain className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
-                {weatherMode === 'monsoon' && <CloudLightning className="h-3 w-3 text-jal-aqua shrink-0" aria-hidden="true" />}
+              <div className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-card px-1.5 py-0.5">
+                {weatherMode === 'clear' && <Sun className="h-3 w-3 text-amber-700 shrink-0" aria-hidden="true" />}
+                {weatherMode === 'cloudy' && <Cloud className="h-3 w-3 text-jal-slate shrink-0" aria-hidden="true" />}
+                {weatherMode === 'light_rain' && <CloudDrizzle className="h-3 w-3 text-jal-primary shrink-0" aria-hidden="true" />}
+                {weatherMode === 'heavy_rain' && <CloudRain className="h-3 w-3 text-jal-primary shrink-0" aria-hidden="true" />}
+                {weatherMode === 'monsoon' && <CloudLightning className="h-3 w-3 text-jal-deep shrink-0" aria-hidden="true" />}
                 <select
                   aria-label={`${t.monsoon.weatherLabel} (${t.monsoon.demoModeNote})`}
                   value={weatherMode}
                   onChange={(e) => setWeatherMode(e.target.value as WeatherMode)}
-                  className="bg-transparent text-[11px] font-medium text-white focus:outline-none cursor-pointer"
+                  className="!bg-transparent !border-0 !p-0 !shadow-none text-[11px] font-medium text-jal-deep focus:outline-none cursor-pointer"
                 >
                   {(['clear', 'cloudy', 'light_rain', 'heavy_rain', 'monsoon'] as WeatherMode[]).map((m) => (
-                    <option key={m} value={m} className="text-jal-deep bg-white">
+                    <option key={m} value={m} className="text-jal-navy bg-jal-card">
                       {t.monsoon.modes[m]} ({t.monsoon.demoModeNote})
                     </option>
                   ))}
@@ -92,19 +92,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   title={reducedMotion ? t.monsoon.reducedMotionNote : (rainEnabled ? t.monsoon.rainOff : t.monsoon.rainOn)}
                   aria-label={rainEnabled ? t.monsoon.rainOff : t.monsoon.rainOn}
                   aria-pressed={rainEnabled}
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-white/95 hover:bg-white/20 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-jal-deep hover:bg-jal-secondary disabled:opacity-50"
                 >
                   {rainEnabled ? <Eye className="h-3 w-3" aria-hidden="true" /> : <EyeOff className="h-3 w-3" aria-hidden="true" />}
                 </button>
               </div>
 
               {/* Presentation viewport preview switch */}
-              <div className="hidden lg:inline-flex items-center rounded border border-white/20 bg-white/10 p-0.5" role="group" aria-label="Preview viewport">
+              <div className="hidden lg:inline-flex items-center rounded border border-jal-border bg-jal-card p-0.5" role="group" aria-label="Preview viewport">
                 <button
                   type="button"
                   onClick={() => setMobilePreview(false)}
                   aria-pressed={!mobilePreview}
-                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] ${!mobilePreview ? 'bg-white text-jal-deep font-semibold' : 'text-white/85 hover:text-white'}`}
+                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] ${!mobilePreview ? 'bg-jal-deep text-[#F3F8FD] font-semibold' : 'text-jal-navy hover:bg-jal-secondary'}`}
                 >
                   <Monitor className="h-3 w-3" aria-hidden="true" />
                   <span>{t.nav.previewDesktop}</span>
@@ -113,7 +113,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   type="button"
                   onClick={() => setMobilePreview(true)}
                   aria-pressed={mobilePreview}
-                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] ${mobilePreview ? 'bg-white text-jal-deep font-semibold' : 'text-white/85 hover:text-white'}`}
+                  className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] ${mobilePreview ? 'bg-jal-deep text-[#F3F8FD] font-semibold' : 'text-jal-navy hover:bg-jal-secondary'}`}
                 >
                   <Smartphone className="h-3 w-3" aria-hidden="true" />
                   <span>{t.nav.previewMobile}</span>
@@ -124,10 +124,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         </div>
 
         {/* Main Header */}
-        <header className="sticky top-0 z-40 border-b border-jal-border bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-jal-border bg-jal-nav/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
             <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-jal-deep text-white group-hover:bg-jal-ocean transition-colors">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-jal-deep text-white group-hover:bg-jal-ocean transition-colors">
                 <Droplets className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="flex flex-col leading-tight">
@@ -172,7 +172,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   onClick={() => setLang('en')}
                   aria-pressed={lang === 'en'}
                   className={`rounded px-2 py-1 text-xs font-semibold transition-colors ${
-                    lang === 'en' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-white'
+                    lang === 'en' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-jal-card'
                   }`}
                 >
                   EN
@@ -182,7 +182,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   onClick={() => setLang('ta')}
                   aria-pressed={lang === 'ta'}
                   className={`rounded px-2 py-1 text-xs font-semibold transition-colors ${
-                    lang === 'ta' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-white'
+                    lang === 'ta' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-jal-card'
                   }`}
                 >
                   தமிழ்
@@ -192,7 +192,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               {portalLink && !mobilePreview && (
                 <Link
                   to={portalLink.to}
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-jal-ocean/30 bg-sky-50 px-2.5 py-1.5 text-xs font-semibold text-jal-deep hover:bg-sky-100 whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-jal-ocean/30 bg-jal-secondary px-2.5 py-1.5 text-xs font-semibold text-jal-deep hover:bg-jal-sidebar whitespace-nowrap"
                 >
                   <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{portalLink.label}</span>
@@ -207,7 +207,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     navigate('/');
                   }}
                   aria-label={t.nav.logout}
-                  className="hidden sm:inline-flex items-center gap-1 rounded-md border border-jal-border bg-white px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-jal-ice"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-md border border-jal-border bg-jal-card px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-jal-ice"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.nav.logout}</span>
@@ -227,7 +227,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 onClick={() => setDrawerOpen((v) => !v)}
                 aria-expanded={drawerOpen}
                 aria-label={drawerOpen ? t.nav.closeMenu : t.nav.menu}
-                className={`${mobilePreview ? 'inline-flex' : 'xl:hidden inline-flex'} items-center justify-center rounded-md border border-jal-border bg-white p-2 text-jal-navy hover:bg-jal-ice`}
+                className={`${mobilePreview ? 'inline-flex' : 'xl:hidden inline-flex'} items-center justify-center rounded-md border border-jal-border bg-jal-card p-2 text-jal-navy hover:bg-jal-ice`}
               >
                 {drawerOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
               </button>
@@ -236,7 +236,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
           {/* Mobile / Tablet Nav Drawer */}
           {drawerOpen && (
-            <nav aria-label="Mobile Navigation" className="border-t border-jal-border bg-white px-4 py-3 shadow-elevated">
+            <nav aria-label="Mobile Navigation" className="border-t border-jal-border bg-jal-nav px-4 py-3 shadow-elevated">
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {navLinks.map((link) => (
                   <NavLink
@@ -257,7 +257,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   <NavLink
                     to={portalLink.to}
                     onClick={() => setDrawerOpen(false)}
-                    className="rounded-md bg-sky-50 px-3 py-2 text-sm font-semibold text-jal-deep border border-sky-200"
+                    className="rounded-md bg-jal-secondary px-3 py-2 text-sm font-semibold text-jal-deep border border-sky-200"
                   >
                     {portalLink.label}
                   </NavLink>
@@ -292,7 +292,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           {children}
         </main>
 
-        <footer className="border-t border-jal-border bg-white mt-12">
+        <footer className="border-t border-jal-border bg-jal-secondary mt-12">
           <div className="mx-auto max-w-7xl px-4 py-8">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               <div className="space-y-2">

@@ -90,7 +90,7 @@ export const WaterIntelligencePage: React.FC = () => {
             className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
               tab === tb.key
                 ? 'bg-jal-deep text-white'
-                : 'bg-white border border-jal-border text-jal-navy hover:bg-jal-ice'
+                : 'bg-jal-card border border-jal-border text-jal-navy hover:bg-jal-ice'
             }`}
           >
             {tb.label}
@@ -115,25 +115,25 @@ export const WaterIntelligencePage: React.FC = () => {
 
               <InfoBanner tone="info">{t.intelligence.gwMethodNote}</InfoBanner>
 
-              <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card">
+              <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card">
                 <h2 className="text-sm font-bold text-jal-deep mb-4">{t.intelligence.gwChartTitle}</h2>
                 <div className="h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={gw.monthly_average || []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                      <XAxis dataKey="period" tick={{ fontSize: 11, fill: '#66788A' }} />
-                      <YAxis yAxisId="rain" orientation="right" tick={{ fontSize: 11, fill: '#66788A' }} />
-                      <YAxis yAxisId="depth" reversed tick={{ fontSize: 11, fill: '#66788A' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                      <XAxis dataKey="period" tick={{ fontSize: 11, fill: '#58748C' }} />
+                      <YAxis yAxisId="rain" orientation="right" tick={{ fontSize: 11, fill: '#58748C' }} />
+                      <YAxis yAxisId="depth" reversed tick={{ fontSize: 11, fill: '#58748C' }} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
                       <Bar yAxisId="rain" dataKey="avg_rainfall_mm" name={t.intelligence.gwRainLabel} fill="#BAE6FD" />
-                      <Line yAxisId="depth" type="monotone" dataKey="avg_depth_m_bgl" name={t.intelligence.gwDepthAxis} stroke="#123B63" strokeWidth={2.5} dot={{ r: 3 }} />
+                      <Line yAxisId="depth" type="monotone" dataKey="avg_depth_m_bgl" name={t.intelligence.gwDepthAxis} stroke="#164A75" strokeWidth={2.5} dot={{ r: 3 }} />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
-              <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+              <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
                 <h2 className="text-sm font-bold text-jal-deep">{t.intelligence.gwStationsTitle}</h2>
                 <div className="overflow-x-auto">
                   <table className="jal-table w-full text-left text-xs">
@@ -168,7 +168,7 @@ export const WaterIntelligencePage: React.FC = () => {
           {(tab === 'community' || tab === 'scarcity') && scarcity?.regions && (
             <div className="space-y-5">
               {scarcity.regions.map((r: any) => (
-                <div key={r.region_id} className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4">
+                <div key={r.region_id} className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-jal-border pb-3">
                     <div>
                       <h2 className="text-base font-bold text-jal-deep">{pickText(r.region_name_en, r.region_name_ta)}</h2>
@@ -203,7 +203,7 @@ export const WaterIntelligencePage: React.FC = () => {
 
           {tab === 'quality' && wq && (
             <div className="space-y-5">
-              <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card">
+              <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card">
                 <h2 className="text-xs font-bold text-jal-deep mb-2">{t.intelligence.wqThresholdsTitle}</h2>
                 <div className="flex flex-wrap gap-3 text-xs text-jal-slate">
                   <span>pH: <strong className="text-jal-navy">6.5–8.5</strong></span>
@@ -213,7 +213,7 @@ export const WaterIntelligencePage: React.FC = () => {
                   <span>EC: <strong className="text-jal-navy">≤ 2250 µS/cm</strong></span>
                 </div>
               </div>
-              <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+              <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
                 <table className="jal-table w-full text-left text-xs">
                   <thead className="border-b border-jal-border">
                     <tr>
@@ -261,7 +261,7 @@ export const WaterIntelligencePage: React.FC = () => {
               <InfoBanner tone="warning" title={t.intelligence.sdgTitle}>
                 {pickText(sdg6.disclaimer_en, sdg6.disclaimer_ta)}
               </InfoBanner>
-              <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+              <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
                 <table className="jal-table w-full text-left text-xs">
                   <thead className="border-b border-jal-border">
                     <tr>

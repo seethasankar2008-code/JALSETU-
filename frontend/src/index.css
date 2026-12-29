@@ -5,23 +5,26 @@
 @tailwind utilities;
 
 :root {
-  --jal-deep: #123b63;
-  --jal-ocean: #1677b8;
-  --jal-aqua: #31b7ce;
-  --jal-ice: #f4f8fb;
-  --jal-surface: #ffffff;
-  --jal-navy: #183047;
-  --jal-slate: #66788a;
-  --jal-border: #dce6f0;
-  --jal-ok: #157347;
-  --jal-warn: #b45309;
-  --jal-danger: #b42318;
+  --jal-bg: #eaf4fc;
+  --jal-secondary: #e1effa;
+  --jal-card: #f3f8fd;
+  --jal-sidebar: #dcebfa;
+  --jal-nav: #e7f1fb;
+  --jal-deep: #164a75;
+  --jal-primary: #2476b9;
+  --jal-aqua: #48b9d5;
+  --jal-border: #c8dded;
+  --jal-navy: #18344d;
+  --jal-slate: #58748c;
+  --jal-ok: #156d44;
+  --jal-warn: #9a510c;
+  --jal-danger: #9f221b;
 }
 
 html {
   font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, 'Segoe UI', sans-serif;
   scroll-behavior: smooth;
-  background-color: var(--jal-ice);
+  background-color: var(--jal-bg);
   color: var(--jal-navy);
 }
 
@@ -33,15 +36,36 @@ html[lang='ta'] {
 body {
   margin: 0;
   overflow-x: hidden;
-  background-color: var(--jal-ice);
+  background-color: var(--jal-bg);
   color: var(--jal-navy);
+}
+
+/* Form controls use consistent subtle light-blue surface (no pure white) */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='tel'],
+input[type='number'],
+input[type='date'],
+select,
+textarea {
+  background-color: var(--jal-card);
+  border-color: var(--jal-border);
+  color: var(--jal-navy);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--jal-primary);
+  box-shadow: 0 0 0 2px rgba(36, 118, 185, 0.18);
 }
 
 /* Visible accessible focus ring across all interactive elements */
 :focus-visible {
-  outline: 2px solid var(--jal-ocean);
+  outline: 2px solid var(--jal-primary);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 /* Skip link */
@@ -51,21 +75,23 @@ body {
   top: 0;
   z-index: 1000;
   background: var(--jal-deep);
-  color: #ffffff;
+  color: #f3f8fd;
   padding: 0.65rem 1.25rem;
   font-weight: 600;
-  border-radius: 0 0 6px 0;
+  border-radius: 0 0 4px 0;
 }
 .skip-link:focus {
   left: 0;
 }
 
-/* Subtle water-contour background pattern for hero header only */
-.hero-water-grid {
-  background-color: #123b63;
-  background-image:
-    radial-gradient(circle at 85% 20%, rgba(49, 183, 206, 0.22), transparent 46%),
-    radial-gradient(circle at 12% 88%, rgba(22, 119, 184, 0.28), transparent 42%);
+/* Subtle architectural GIS background for hero */
+.monsoon-hero-surface {
+  background: linear-gradient(155deg, #103556 0%, #164a75 52%, #1d6296 100%);
+}
+.monsoon-glass-panel {
+  background: rgba(231, 241, 251, 0.10);
+  border: 1px solid rgba(200, 221, 237, 0.30);
+  backdrop-filter: blur(6px);
 }
 
 /* Consistent Lucide icon defaults */
@@ -73,28 +99,47 @@ body {
   stroke-width: 1.75;
 }
 
-/* Leaflet map container hygiene */
+/* Leaflet map container & control theming */
 .leaflet-container {
   font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+  background-color: var(--jal-secondary);
   z-index: 1;
+}
+.leaflet-bar a,
+.leaflet-control-layers {
+  background-color: var(--jal-card) !important;
+  color: var(--jal-deep) !important;
+  border-color: var(--jal-border) !important;
+}
+.leaflet-bar a:hover {
+  background-color: var(--jal-sidebar) !important;
+}
+.leaflet-control-attribution {
+  background-color: rgba(231, 241, 251, 0.88) !important;
+  color: var(--jal-slate) !important;
+}
+.leaflet-control-scale-line {
+  background-color: rgba(243, 248, 253, 0.88) !important;
+  border-color: var(--jal-deep) !important;
+  color: var(--jal-deep) !important;
 }
 
 /* Native dialog styling */
 dialog.jal-dialog {
   border: 1px solid var(--jal-border);
-  border-radius: 10px;
+  border-radius: 6px;
   padding: 0;
-  max-width: 540px;
+  max-width: 560px;
   width: calc(100% - 2rem);
-  box-shadow: 0 20px 50px rgba(18, 59, 99, 0.22);
+  box-shadow: 0 18px 42px rgba(22, 74, 117, 0.24);
+  background-color: var(--jal-card);
   color: var(--jal-navy);
 }
 dialog.jal-dialog::backdrop {
-  background: rgba(18, 59, 99, 0.48);
+  background: rgba(22, 74, 117, 0.48);
   backdrop-filter: blur(2px);
 }
 
-/* Prevent body scroll under open native modal dialog */
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -109,19 +154,31 @@ html:has(dialog[open]) {
   }
 }
 
-/* Clean restrained tables */
+/* Clean realistic Recharts light-blue tooltip surface (no pure white) */
+.recharts-default-tooltip {
+  background-color: var(--jal-card) !important;
+  border: 1px solid var(--jal-border) !important;
+  border-radius: 4px !important;
+  color: var(--jal-navy) !important;
+  box-shadow: 0 4px 12px rgba(22, 74, 117, 0.10) !important;
+}
+
+/* Clean realistic GIS data tables */
 .jal-table th {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--jal-slate);
-  background-color: #f8fafc;
+  color: var(--jal-deep);
+  background-color: var(--jal-sidebar);
+}
+.jal-table tbody tr:hover {
+  background-color: var(--jal-secondary);
 }
 html[lang='ta'] .jal-table th {
   text-transform: none;
   letter-spacing: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 /* Mobile preview shell constraint */
@@ -130,20 +187,10 @@ html[lang='ta'] .jal-table th {
   margin: 0 auto;
   border-left: 1px solid var(--jal-border);
   border-right: 1px solid var(--jal-border);
-  box-shadow: 0 0 0 9999px rgba(18, 59, 99, 0.06);
+  box-shadow: 0 0 0 9999px rgba(22, 74, 117, 0.08);
   min-height: 100vh;
 }
 
-/* Subtle monsoon hero glass surface & vision scan sweep */
-.monsoon-hero-surface {
-  background:
-    linear-gradient(155deg, #0b2642 0%, #123b63 45%, #165e8c 100%);
-}
-.monsoon-glass-panel {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(205, 240, 252, 0.22);
-  backdrop-filter: blur(8px);
-}
 @keyframes vision-scan-sweep {
   0% { transform: translateY(0%); opacity: 0.2; }
   50% { transform: translateY(95%); opacity: 0.9; }

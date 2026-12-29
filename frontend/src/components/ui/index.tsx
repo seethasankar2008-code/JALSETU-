@@ -18,24 +18,24 @@ export const ProvenanceBadge: React.FC<{ status: string; className?: string }> =
     verified_reference: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     measured: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     manually_verified: 'bg-teal-50 text-teal-800 border-teal-200',
-    imported: 'bg-sky-50 text-sky-800 border-sky-200',
+    imported: 'bg-jal-secondary text-sky-800 border-sky-200',
     simulated: 'bg-indigo-50 text-indigo-800 border-indigo-200',
     model_predicted: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-    estimated: 'bg-slate-100 text-slate-700 border-slate-300',
+    estimated: 'bg-jal-secondary text-slate-700 border-slate-300',
     demonstration: 'bg-amber-50 text-amber-900 border-amber-300',
     demonstration_only: 'bg-amber-50 text-amber-900 border-amber-300',
     citizen_reported: 'bg-cyan-50 text-cyan-900 border-cyan-200',
-    unavailable: 'bg-slate-100 text-slate-600 border-slate-300',
+    unavailable: 'bg-jal-secondary text-slate-600 border-slate-300',
     integrated_reference: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    csv_import_ready: 'bg-sky-50 text-sky-800 border-sky-200',
+    csv_import_ready: 'bg-jal-secondary text-sky-800 border-sky-200',
     integration_pending: 'bg-amber-50 text-amber-900 border-amber-200',
-    platform_activity_only: 'bg-slate-100 text-slate-700 border-slate-300',
+    platform_activity_only: 'bg-jal-secondary text-slate-700 border-slate-300',
   };
   const label = t.provenance[status] || status.replace(/_/g, ' ');
   return (
     <span
       className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 text-[11px] font-medium leading-tight whitespace-nowrap ${
-        styles[status] || 'bg-slate-100 text-slate-700 border-slate-200'
+        styles[status] || 'bg-jal-secondary text-slate-700 border-slate-200'
       } ${className}`}
     >
       <Database className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -47,8 +47,8 @@ export const ProvenanceBadge: React.FC<{ status: string; className?: string }> =
 export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   const { t } = useI18n();
   const styles: Record<string, string> = {
-    submitted: 'bg-slate-100 text-slate-800 border-slate-300',
-    under_review: 'bg-sky-50 text-sky-900 border-sky-200',
+    submitted: 'bg-jal-secondary text-slate-800 border-slate-300',
+    under_review: 'bg-jal-secondary text-sky-900 border-sky-200',
     verified: 'bg-cyan-50 text-cyan-900 border-cyan-200',
     assigned: 'bg-blue-50 text-blue-900 border-blue-200',
     in_progress: 'bg-amber-50 text-amber-900 border-amber-200',
@@ -56,10 +56,10 @@ export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
     rejected: 'bg-red-50 text-red-900 border-red-200',
     reopened: 'bg-orange-50 text-orange-900 border-orange-200',
     executed: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-    unavailable: 'bg-slate-100 text-slate-700 border-slate-300',
+    unavailable: 'bg-jal-secondary text-slate-700 border-slate-300',
     failed: 'bg-red-50 text-red-900 border-red-200',
     completed: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-    not_requested: 'bg-slate-50 text-slate-600 border-slate-200',
+    not_requested: 'bg-jal-secondary text-slate-600 border-slate-200',
     clean: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     duplicate_suspect: 'bg-amber-50 text-amber-900 border-amber-300',
     spam_suspect: 'bg-red-50 text-red-900 border-red-300',
@@ -68,7 +68,7 @@ export const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
   return (
     <span
       className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-semibold leading-tight whitespace-nowrap ${
-        styles[status] || 'bg-slate-100 text-slate-700 border-slate-200'
+        styles[status] || 'bg-jal-secondary text-slate-700 border-slate-200'
       }`}
     >
       {t.status[status] || status.replace(/_/g, ' ')}
@@ -103,7 +103,7 @@ export const MetricStat: React.FC<{
   provenance?: string;
   icon?: React.ReactNode;
 }> = ({ label, value, sublabel, provenance, icon }) => (
-  <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card flex flex-col justify-between gap-2 min-w-0">
+  <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card flex flex-col justify-between gap-2 min-w-0">
     <div className="flex items-start justify-between gap-2">
       <span className="text-xs font-medium text-jal-slate leading-snug">{label}</span>
       {icon && <span className="text-jal-ocean shrink-0">{icon}</span>}
@@ -121,7 +121,7 @@ export const MetricStat: React.FC<{
 export const LoadingState: React.FC<{ label?: string }> = ({ label }) => {
   const { t } = useI18n();
   return (
-    <div role="status" aria-live="polite" className="flex items-center justify-center gap-2.5 rounded-lg border border-jal-border bg-white px-6 py-12 text-sm text-jal-slate">
+    <div role="status" aria-live="polite" className="flex items-center justify-center gap-2.5 rounded-md border border-jal-border bg-jal-card px-6 py-12 text-sm text-jal-slate">
       <Loader2 className="h-5 w-5 animate-spin text-jal-ocean" aria-hidden="true" />
       <span>{label || t.common.loading}</span>
     </div>
@@ -131,7 +131,7 @@ export const LoadingState: React.FC<{ label?: string }> = ({ label }) => {
 export const ErrorState: React.FC<{ message?: string; onRetry?: () => void }> = ({ message, onRetry }) => {
   const { t } = useI18n();
   return (
-    <div role="alert" className="rounded-lg border border-red-200 bg-red-50/70 p-6 text-red-900">
+    <div role="alert" className="rounded-md border border-red-200 bg-red-50/70 p-6 text-red-900">
       <div className="flex items-start gap-3">
         <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-red-700" aria-hidden="true" />
         <div className="space-y-2 min-w-0">
@@ -141,7 +141,7 @@ export const ErrorState: React.FC<{ message?: string; onRetry?: () => void }> = 
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-white px-3 py-1.5 text-xs font-medium text-red-900 hover:bg-red-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-jal-card px-3 py-1.5 text-xs font-medium text-red-900 hover:bg-red-50"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.common.retry}</span>
@@ -156,7 +156,7 @@ export const ErrorState: React.FC<{ message?: string; onRetry?: () => void }> = 
 export const EmptyState: React.FC<{ title?: string; description?: string }> = ({ title, description }) => {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-jal-border bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-jal-border bg-jal-card px-6 py-12 text-center">
       <Inbox className="h-8 w-8 text-jal-slate/70 mb-2" aria-hidden="true" />
       <h3 className="text-sm font-semibold text-jal-navy">{title || t.common.emptyTitle}</h3>
       <p className="mt-1 max-w-md text-xs text-jal-slate">{description || t.common.emptyDesc}</p>
@@ -167,7 +167,7 @@ export const EmptyState: React.FC<{ title?: string; description?: string }> = ({
 export const PermissionDeniedState: React.FC = () => {
   const { t } = useI18n();
   return (
-    <div className="mx-auto max-w-xl rounded-lg border border-amber-300 bg-amber-50 p-6 text-amber-950">
+    <div className="mx-auto max-w-xl rounded-md border border-amber-300 bg-amber-50 p-6 text-amber-950">
       <div className="flex items-start gap-3">
         <ShieldAlert className="h-6 w-6 shrink-0 text-amber-800 mt-0.5" aria-hidden="true" />
         <div>
@@ -185,13 +185,13 @@ export const InfoBanner: React.FC<{
   children: React.ReactNode;
 }> = ({ tone = 'info', title, children }) => {
   const map = {
-    info: 'border-sky-200 bg-sky-50/70 text-jal-navy',
+    info: 'border-sky-200 bg-jal-secondary text-jal-navy',
     warning: 'border-amber-300 bg-amber-50/80 text-amber-950',
     danger: 'border-red-300 bg-red-50/80 text-red-950',
   };
   const Icon = tone === 'info' ? Info : AlertTriangle;
   return (
-    <div className={`rounded-lg border p-3.5 text-sm ${map[tone]}`}>
+    <div className={`rounded-md border p-3.5 text-sm ${map[tone]}`}>
       <div className="flex items-start gap-2.5">
         <Icon className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-0.5 min-w-0">
@@ -215,7 +215,7 @@ export const SafePhoto: React.FC<{
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center rounded-lg border border-jal-border bg-gradient-to-br from-jal-ice to-sky-100 text-jal-deep p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center rounded-md border border-jal-border bg-gradient-to-br from-jal-ice to-sky-100 text-jal-deep p-4 text-center ${className}`}
       >
         <Droplets className="h-8 w-8 text-jal-ocean/70 mb-2" aria-hidden="true" />
         <span className="text-xs font-medium text-jal-slate">{caption || alt}</span>
@@ -228,7 +228,7 @@ export const SafePhoto: React.FC<{
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`object-cover bg-slate-100 ${className}`}
+      className={`object-cover bg-jal-secondary ${className}`}
     />
   );
 };
@@ -263,8 +263,8 @@ export const ModalDialog: React.FC<{
       }}
       aria-labelledby="jal-modal-heading"
     >
-      <div className="bg-white">
-        <div className="flex items-center justify-between gap-3 border-b border-jal-border px-5 py-3.5">
+      <div className="bg-jal-card">
+        <div className="flex items-center justify-between gap-3 border-b border-jal-border bg-jal-sidebar px-5 py-3.5">
           <h2 id="jal-modal-heading" className="text-base font-semibold text-jal-deep">
             {title}
           </h2>

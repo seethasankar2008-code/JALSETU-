@@ -105,7 +105,7 @@ export const ReportIssuePage: React.FC = () => {
   if (result) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-8 space-y-6">
-        <div className="rounded-lg border border-emerald-300 bg-emerald-50/70 p-6 space-y-4">
+        <div className="rounded-md border border-emerald-300 bg-emerald-50/70 p-6 space-y-4">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="h-6 w-6 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
             <div>
@@ -115,7 +115,7 @@ export const ReportIssuePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div className="rounded-md border border-emerald-200 bg-white p-3.5">
+            <div className="rounded-md border border-emerald-200 bg-jal-card p-3.5">
               <div className="text-[11px] font-medium text-jal-slate">{t.report.trackingCodeLabel}</div>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <span className="font-mono text-base font-bold text-jal-deep">{result.tracking_code}</span>
@@ -124,7 +124,7 @@ export const ReportIssuePage: React.FC = () => {
                 </button>
               </div>
             </div>
-            <div className="rounded-md border border-emerald-200 bg-white p-3.5">
+            <div className="rounded-md border border-emerald-200 bg-jal-card p-3.5">
               <div className="text-[11px] font-medium text-jal-slate">{t.report.trackingTokenLabel}</div>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-bold text-jal-deep break-all">{result.tracking_token}</span>
@@ -155,7 +155,7 @@ export const ReportIssuePage: React.FC = () => {
                 setDescription('');
                 setPhoto(null);
               }}
-              className="rounded-md border border-jal-border bg-white px-4 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice"
+              className="rounded-md border border-jal-border bg-jal-card px-4 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice"
             >
               {t.report.submitAnother}
             </button>
@@ -181,7 +181,7 @@ export const ReportIssuePage: React.FC = () => {
       {error && <InfoBanner tone="danger">{error}</InfoBanner>}
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7 rounded-lg border border-jal-border bg-white p-6 shadow-card space-y-5">
+        <div className="lg:col-span-7 rounded-md border border-jal-border bg-jal-card p-6 shadow-card space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="rpt-region" className="block text-xs font-semibold text-jal-navy mb-1">{t.report.regionLabel}</label>
@@ -194,7 +194,7 @@ export const ReportIssuePage: React.FC = () => {
                   const reg = regions.find((r) => r.id === id);
                   if (reg) setCoords({ lat: reg.center_lat, lng: reg.center_lng });
                 }}
-                className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-sm"
+                className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-sm"
               >
                 {regions.map((r) => (
                   <option key={r.id} value={r.id}>{pickText(r.name_en, r.name_ta)}</option>
@@ -207,7 +207,7 @@ export const ReportIssuePage: React.FC = () => {
                 id="rpt-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-sm"
+                className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-sm"
               >
                 {Object.entries(t.categories).map(([k, label]) => (
                   <option key={k} value={k}>{label}</option>
@@ -225,7 +225,7 @@ export const ReportIssuePage: React.FC = () => {
                   type="button"
                   onClick={() => setDescLang(code)}
                   className={`rounded-md border px-3 py-1.5 text-xs font-semibold ${
-                    descLang === code ? 'bg-jal-deep text-white border-jal-deep' : 'bg-white border-jal-border text-jal-navy'
+                    descLang === code ? 'bg-jal-deep text-white border-jal-deep' : 'bg-jal-card border-jal-border text-jal-navy'
                   }`}
                 >
                   {code === 'en' ? 'English' : 'தமிழ்'}
@@ -344,13 +344,13 @@ export const ReportIssuePage: React.FC = () => {
         </div>
 
         {/* Interactive Map Picker */}
-        <div className="lg:col-span-5 rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4 h-fit">
+        <div className="lg:col-span-5 rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4 h-fit">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-jal-deep">{t.report.locationLabel}</h2>
             <button
               type="button"
               onClick={handleLocate}
-              className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-deep hover:bg-sky-100"
+              className="inline-flex items-center gap-1 rounded border border-jal-border bg-jal-ice px-2.5 py-1 text-[11px] font-medium text-jal-deep hover:bg-jal-sidebar"
             >
               <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.report.useMyLocation}</span>

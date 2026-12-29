@@ -89,7 +89,7 @@ export const CitizenPortal: React.FC = () => {
             aria-selected={tab === k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-white border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
+            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-jal-card border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
           >
             {lbl}
           </button>
@@ -103,14 +103,14 @@ export const CitizenPortal: React.FC = () => {
           {(tab === 'overview' || tab === 'reports') && (
             <div className="space-y-4">
               {tab === 'overview' && user.saved_locations_json && user.saved_locations_json.length > 0 && (
-                <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-2">
+                <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-2">
                   <div className="flex items-center gap-2 text-xs font-bold text-jal-deep">
                     <MapPin className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
                     <span>{t.citizen.tabNearby}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {user.saved_locations_json.map((loc, idx) => (
-                      <Link key={idx} to="/gis" className="rounded border border-jal-border bg-jal-ice px-2.5 py-1.5 text-xs text-jal-navy hover:bg-sky-100">
+                      <Link key={idx} to="/gis" className="rounded border border-jal-border bg-jal-ice px-2.5 py-1.5 text-xs text-jal-navy hover:bg-jal-sidebar">
                         {loc.label} ({loc.lat.toFixed(3)}, {loc.lng.toFixed(3)})
                       </Link>
                     ))}
@@ -123,7 +123,7 @@ export const CitizenPortal: React.FC = () => {
               ) : (
                 <div className="space-y-3">
                   {reports.map((r) => (
-                    <div key={r.id} className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-2">
+                    <div key={r.id} className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-sm font-bold text-jal-deep">{r.tracking_code}</span>
                         <div className="flex gap-1.5">
@@ -148,7 +148,7 @@ export const CitizenPortal: React.FC = () => {
                 <EmptyState />
               ) : (
                 notifs.map((n) => (
-                  <div key={n.id} className={`rounded-lg border p-4 flex items-start justify-between gap-3 ${n.is_read ? 'bg-white border-jal-border' : 'bg-sky-50 border-sky-200'}`}>
+                  <div key={n.id} className={`rounded-md border p-4 flex items-start justify-between gap-3 ${n.is_read ? 'bg-jal-card border-jal-border' : 'bg-jal-secondary border-sky-200'}`}>
                     <div className="space-y-0.5 text-xs">
                       <div className="flex items-center gap-1.5 font-semibold text-jal-deep">
                         <Bell className="h-3.5 w-3.5 text-jal-ocean" aria-hidden="true" />
@@ -161,7 +161,7 @@ export const CitizenPortal: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => markRead(n.id)}
-                        className="shrink-0 inline-flex items-center gap-1 rounded border border-jal-border bg-white px-2.5 py-1 text-[11px] font-medium text-jal-deep hover:bg-jal-ice"
+                        className="shrink-0 inline-flex items-center gap-1 rounded border border-jal-border bg-jal-card px-2.5 py-1 text-[11px] font-medium text-jal-deep hover:bg-jal-ice"
                       >
                         <Check className="h-3 w-3" aria-hidden="true" />
                         <span>{t.citizen.markRead}</span>
@@ -174,7 +174,7 @@ export const CitizenPortal: React.FC = () => {
           )}
 
           {tab === 'profile' && (
-            <form onSubmit={saveProfile} className="max-w-lg rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4">
+            <form onSubmit={saveProfile} className="max-w-lg rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4">
               <div className="flex items-center gap-2 text-sm font-bold text-jal-deep">
                 <UserIcon className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
                 <span>{t.citizen.tabProfile}</span>
@@ -190,7 +190,7 @@ export const CitizenPortal: React.FC = () => {
               </div>
               <div>
                 <label htmlFor="prof-lang" className="block text-xs font-medium text-jal-navy mb-1">{t.auth.prefLangLabel}</label>
-                <select id="prof-lang" value={prefLang} onChange={(e) => setPrefLang(e.target.value as 'en' | 'ta')} className="w-full rounded-md border border-jal-border px-3 py-2 text-sm bg-white">
+                <select id="prof-lang" value={prefLang} onChange={(e) => setPrefLang(e.target.value as 'en' | 'ta')} className="w-full rounded-md border border-jal-border px-3 py-2 text-sm bg-jal-card">
                   <option value="en">English</option>
                   <option value="ta">தமிழ்</option>
                 </select>

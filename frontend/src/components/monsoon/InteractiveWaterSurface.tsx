@@ -78,7 +78,7 @@ export const InteractiveWaterSurface: React.FC<InteractiveWaterSurfaceProps> = (
       const bg = ctx.createLinearGradient(0, 0, 0, h);
       bg.addColorStop(0, '#0E2E4E');
       bg.addColorStop(0.5, '#124670');
-      bg.addColorStop(1, '#123B63');
+      bg.addColorStop(1, '#164A75');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 

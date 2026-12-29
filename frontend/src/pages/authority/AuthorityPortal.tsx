@@ -259,11 +259,11 @@ export const AuthorityPortal: React.FC = () => {
         subtitle={`${user.full_name} • ${t.authority.computedFromDb}`}
         action={
           <div className="flex gap-2">
-            <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-semibold text-jal-navy hover:bg-jal-ice">
+            <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-semibold text-jal-navy hover:bg-jal-ice">
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.authority.exportPrint}</span>
             </button>
-            <button type="button" onClick={loadAll} className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice">
+            <button type="button" onClick={loadAll} className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice">
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.common.refresh}</span>
             </button>
@@ -284,7 +284,7 @@ export const AuthorityPortal: React.FC = () => {
             type="button"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-white border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
+            className={`rounded-md px-3.5 py-2 text-xs font-semibold ${tab === k ? 'bg-jal-deep text-white' : 'bg-jal-card border border-jal-border text-jal-navy hover:bg-jal-ice'}`}
           >
             {lbl}
           </button>
@@ -312,30 +312,30 @@ export const AuthorityPortal: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card">
+                <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card">
                   <h2 className="text-sm font-bold text-jal-deep mb-3">{t.authority.chartByCategory}</h2>
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={analytics.by_category}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#66788A' }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#66788A' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                        <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#58748C' }} />
+                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#58748C' }} />
                         <Tooltip />
-                        <Bar dataKey="count" fill="#1677B8" radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="count" fill="#2476B9" radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
-                <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card">
+                <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card">
                   <h2 className="text-sm font-bold text-jal-deep mb-3">{t.authority.chartByStatus}</h2>
                   <div className="h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={analytics.by_status}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#66788A' }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#66788A' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                        <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#58748C' }} />
+                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#58748C' }} />
                         <Tooltip />
-                        <Bar dataKey="count" fill="#123B63" radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="count" fill="#164A75" radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -346,20 +346,20 @@ export const AuthorityPortal: React.FC = () => {
 
           {tab === 'complaints' && (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 gap-3 rounded-lg border border-jal-border bg-white p-4 shadow-card sm:grid-cols-3">
-                <select aria-label={t.common.statusLabel} value={fStatus} onChange={(e) => setFStatus(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-white">
+              <div className="grid grid-cols-1 gap-3 rounded-md border border-jal-border bg-jal-card p-4 shadow-card sm:grid-cols-3">
+                <select aria-label={t.common.statusLabel} value={fStatus} onChange={(e) => setFStatus(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-jal-card">
                   <option value="">{t.common.statusLabel}: {t.common.filterAll}</option>
                   {['submitted', 'under_review', 'verified', 'assigned', 'in_progress', 'resolved', 'rejected', 'reopened'].map((s) => (
                     <option key={s} value={s}>{t.status[s]}</option>
                   ))}
                 </select>
-                <select aria-label={t.common.priorityLabel} value={fPriority} onChange={(e) => setFPriority(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-white">
+                <select aria-label={t.common.priorityLabel} value={fPriority} onChange={(e) => setFPriority(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-jal-card">
                   <option value="">{t.common.priorityLabel}: {t.common.filterAll}</option>
                   {['critical', 'high', 'moderate', 'low'].map((p) => (
                     <option key={p} value={p}>{t.priority[p]}</option>
                   ))}
                 </select>
-                <select aria-label={t.common.category} value={fCategory} onChange={(e) => setFCategory(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-white">
+                <select aria-label={t.common.category} value={fCategory} onChange={(e) => setFCategory(e.target.value)} className="rounded-md border border-jal-border px-3 py-2 text-xs bg-jal-card">
                   <option value="">{t.common.category}: {t.common.filterAll}</option>
                   {Object.entries(t.categories).map(([k, v]) => (
                     <option key={k} value={k}>{v}</option>
@@ -370,7 +370,7 @@ export const AuthorityPortal: React.FC = () => {
               {reports.length === 0 ? (
                 <EmptyState />
               ) : (
-                <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+                <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
                   <table className="jal-table w-full text-left text-xs">
                     <thead className="border-b border-jal-border">
                       <tr>
@@ -396,7 +396,7 @@ export const AuthorityPortal: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => openReport(r)}
-                              className="rounded border border-jal-ocean/40 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-jal-deep hover:bg-sky-100"
+                              className="rounded border border-jal-ocean/40 bg-jal-secondary px-2.5 py-1 text-[11px] font-semibold text-jal-deep hover:bg-jal-sidebar"
                             >
                               {t.common.viewDetails}
                             </button>
@@ -412,10 +412,10 @@ export const AuthorityPortal: React.FC = () => {
 
           {tab === 'data_entry' && (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-              <form onSubmit={submitWq} className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+              <form onSubmit={submitWq} className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
                 <h2 className="text-sm font-bold text-jal-deep">{t.authority.addWqTitle}</h2>
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <select aria-label={t.common.region} value={wqForm.region_id} onChange={(e) => setWqForm((p) => ({ ...p, region_id: Number(e.target.value) }))} className="col-span-2 rounded border border-jal-border px-2.5 py-2 bg-white">
+                  <select aria-label={t.common.region} value={wqForm.region_id} onChange={(e) => setWqForm((p) => ({ ...p, region_id: Number(e.target.value) }))} className="col-span-2 rounded border border-jal-border px-2.5 py-2 bg-jal-card">
                     {regions.map((r) => <option key={r.id} value={r.id}>{pickText(r.name_en, r.name_ta)}</option>)}
                   </select>
                   <input required placeholder={t.authority.stationName} value={wqForm.station_name} onChange={(e) => setWqForm((p) => ({ ...p, station_name: e.target.value }))} className="col-span-2 rounded border border-jal-border px-2.5 py-2" />
@@ -424,7 +424,7 @@ export const AuthorityPortal: React.FC = () => {
                   <input type="number" step="1" placeholder={t.intelligence.wqTds} value={wqForm.tds_mg_l} onChange={(e) => setWqForm((p) => ({ ...p, tds_mg_l: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2" />
                   <input type="number" step="0.1" placeholder={t.intelligence.wqDo} value={wqForm.dissolved_oxygen_mg_l} onChange={(e) => setWqForm((p) => ({ ...p, dissolved_oxygen_mg_l: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2" />
                   <input type="number" step="1" placeholder={t.intelligence.wqEc} value={wqForm.electrical_conductivity_us_cm} onChange={(e) => setWqForm((p) => ({ ...p, electrical_conductivity_us_cm: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2" />
-                  <select aria-label={t.intelligence.wqMicrobial} value={wqForm.microbial_status} onChange={(e) => setWqForm((p) => ({ ...p, microbial_status: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 bg-white">
+                  <select aria-label={t.intelligence.wqMicrobial} value={wqForm.microbial_status} onChange={(e) => setWqForm((p) => ({ ...p, microbial_status: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2 bg-jal-card">
                     {Object.entries(t.microbial).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
                   <input placeholder={t.authority.labRef} value={wqForm.lab_reference} onChange={(e) => setWqForm((p) => ({ ...p, lab_reference: e.target.value }))} className="col-span-2 rounded border border-jal-border px-2.5 py-2" />
@@ -435,7 +435,7 @@ export const AuthorityPortal: React.FC = () => {
               </form>
 
               <div className="space-y-5">
-                <form onSubmit={submitGw} className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+                <form onSubmit={submitGw} className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
                   <h2 className="text-sm font-bold text-jal-deep">{t.authority.addGwTitle}</h2>
                   <div className="grid grid-cols-2 gap-3 text-xs">
                     <input required placeholder={t.authority.stationCode} value={gwForm.station_code} onChange={(e) => setGwForm((p) => ({ ...p, station_code: e.target.value }))} className="rounded border border-jal-border px-2.5 py-2" />
@@ -451,7 +451,7 @@ export const AuthorityPortal: React.FC = () => {
                 </form>
 
                 {/* CSV & GeoJSON Software-Only Import */}
-                <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4">
+                <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4">
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-jal-deep flex items-center gap-1.5">
                       <Upload className="h-3.5 w-3.5 text-jal-ocean" aria-hidden="true" />
@@ -482,7 +482,7 @@ export const AuthorityPortal: React.FC = () => {
           {tab === 'departments' && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {departments.map((d) => (
-                <div key={d.id} className="rounded-lg border border-jal-border bg-white p-4 shadow-card space-y-1">
+                <div key={d.id} className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card space-y-1">
                   <div className="flex justify-between items-center gap-2">
                     <h3 className="text-sm font-bold text-jal-deep">{pickText(d.name_en, d.name_ta)}</h3>
                     <span className="font-mono text-[11px] text-jal-slate">{d.code}</span>
@@ -524,7 +524,7 @@ export const AuthorityPortal: React.FC = () => {
             {/* Status Update */}
             <div className="border-t border-jal-border pt-3 space-y-2.5">
               <h3 className="font-bold text-jal-deep">{t.authority.updateStatusTitle}</h3>
-              <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className="w-full rounded border border-jal-border px-2.5 py-2 bg-white">
+              <select value={newStatus} onChange={(e) => setNewStatus(e.target.value)} className="w-full rounded border border-jal-border px-2.5 py-2 bg-jal-card">
                 {['submitted', 'under_review', 'verified', 'assigned', 'in_progress', 'resolved', 'rejected', 'reopened'].map((s) => (
                   <option key={s} value={s}>{t.status[s]}</option>
                 ))}
@@ -545,15 +545,15 @@ export const AuthorityPortal: React.FC = () => {
               <div className="border-t border-jal-border pt-3 space-y-2.5">
                 <h3 className="font-bold text-jal-deep">{t.authority.assignTitle}</h3>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <select value={assignDeptId} onChange={(e) => setAssignDeptId(Number(e.target.value))} className="rounded border border-jal-border px-2.5 py-2 bg-white">
+                  <select value={assignDeptId} onChange={(e) => setAssignDeptId(Number(e.target.value))} className="rounded border border-jal-border px-2.5 py-2 bg-jal-card">
                     {departments.map((d) => <option key={d.id} value={d.id}>{pickText(d.name_en, d.name_ta)}</option>)}
                   </select>
-                  <select value={assignOfficerId} onChange={(e) => setAssignOfficerId(e.target.value)} className="rounded border border-jal-border px-2.5 py-2 bg-white">
+                  <select value={assignOfficerId} onChange={(e) => setAssignOfficerId(e.target.value)} className="rounded border border-jal-border px-2.5 py-2 bg-jal-card">
                     <option value="">{t.authority.officerLabel}</option>
                     {officers.map((o) => <option key={o.id} value={o.id}>{o.full_name}</option>)}
                   </select>
                 </div>
-                <button type="button" onClick={assignReport} className="rounded border border-jal-ocean bg-sky-50 px-3.5 py-1.5 font-semibold text-jal-deep hover:bg-sky-100">
+                <button type="button" onClick={assignReport} className="rounded border border-jal-ocean bg-jal-secondary px-3.5 py-1.5 font-semibold text-jal-deep hover:bg-jal-sidebar">
                   {t.authority.assignBtn}
                 </button>
               </div>

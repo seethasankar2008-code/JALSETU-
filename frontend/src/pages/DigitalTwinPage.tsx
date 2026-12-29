@@ -146,7 +146,7 @@ export const DigitalTwinPage: React.FC = () => {
             aria-label={t.common.region}
             value={regionId}
             onChange={(e) => setRegionId(Number(e.target.value))}
-            className="rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-medium text-jal-navy"
+            className="rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-medium text-jal-navy"
           >
             {regions.map((r) => (
               <option key={r.id} value={r.id}>{pickText(r.name_en, r.name_ta)}</option>
@@ -195,7 +195,7 @@ export const DigitalTwinPage: React.FC = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Controls Panel */}
-        <section className="lg:col-span-4 rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4 h-fit">
+        <section className="lg:col-span-4 rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4 h-fit">
           <div>
             <h2 className="text-base font-bold text-jal-deep">{t.digitalTwin.simulatorTitle}</h2>
             <p className="text-xs text-jal-slate mt-0.5">{t.digitalTwin.simulatorSubtitle}</p>
@@ -207,7 +207,7 @@ export const DigitalTwinPage: React.FC = () => {
               id="twin-preset"
               value={preset}
               onChange={(e) => applyPreset(e.target.value)}
-              className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-xs text-jal-navy"
+              className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs text-jal-navy"
             >
               {Object.keys(PRESETS).map((k) => (
                 <option key={k} value={k}>{t.digitalTwin.presets[k] || k}</option>
@@ -292,7 +292,7 @@ export const DigitalTwinPage: React.FC = () => {
           )}
           {simResult && (
             <>
-              <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card">
+              <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <h3 className="text-sm font-semibold text-jal-deep">{t.digitalTwin.chartStorageTitle}</h3>
                   <ProvenanceBadge status="simulated" />
@@ -300,27 +300,27 @@ export const DigitalTwinPage: React.FC = () => {
                 <div className="h-64 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={simResult.timeseries}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                      <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#66788A' }} />
-                      <YAxis tick={{ fontSize: 11, fill: '#66788A' }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                      <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#58748C' }} />
+                      <YAxis tick={{ fontSize: 11, fill: '#58748C' }} />
                       <Tooltip />
                       <Legend wrapperStyle={{ fontSize: 12 }} />
                       <Line type="monotone" dataKey="baseline_storage_mcm" name={t.digitalTwin.baselineLabel} stroke="#66788A" strokeWidth={2} strokeDasharray="4 4" dot={false} />
-                      <Line type="monotone" dataKey="scenario_storage_mcm" name={t.digitalTwin.scenarioLabel} stroke="#1677B8" strokeWidth={2.5} dot={{ r: 2 }} />
+                      <Line type="monotone" dataKey="scenario_storage_mcm" name={t.digitalTwin.scenarioLabel} stroke="#2476B9" strokeWidth={2.5} dot={{ r: 2 }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card">
+                <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card">
                   <h3 className="text-sm font-semibold text-jal-deep mb-3">{t.digitalTwin.chartGwTitle}</h3>
                   <div className="h-56 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={simResult.timeseries}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#66788A' }} />
-                        <YAxis reversed tick={{ fontSize: 10, fill: '#66788A' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                        <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#58748C' }} />
+                        <YAxis reversed tick={{ fontSize: 10, fill: '#58748C' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
                         <Line type="monotone" dataKey="baseline_gw_depth_m" name={t.digitalTwin.baselineLabel} stroke="#66788A" strokeWidth={2} strokeDasharray="4 4" dot={false} />
@@ -330,18 +330,18 @@ export const DigitalTwinPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-jal-border bg-white p-4 shadow-card">
+                <div className="rounded-md border border-jal-border bg-jal-card p-4 shadow-card">
                   <h3 className="text-sm font-semibold text-jal-deep mb-3">{t.digitalTwin.chartDemandTitle}</h3>
                   <div className="h-56 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={simResult.timeseries}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#66788A' }} />
-                        <YAxis tick={{ fontSize: 10, fill: '#66788A' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#C8DDED" />
+                        <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#58748C' }} />
+                        <YAxis tick={{ fontSize: 10, fill: '#58748C' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 11 }} />
-                        <Bar dataKey="scenario_demand_mcm" name="Demand" fill="#123B63" radius={[2, 2, 0, 0]} />
-                        <Bar dataKey="scenario_supplied_mcm" name="Supplied" fill="#31B7CE" radius={[2, 2, 0, 0]} />
+                        <Bar dataKey="scenario_demand_mcm" name="Demand" fill="#164A75" radius={[2, 2, 0, 0]} />
+                        <Bar dataKey="scenario_supplied_mcm" name="Supplied" fill="#48B9D5" radius={[2, 2, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -349,7 +349,7 @@ export const DigitalTwinPage: React.FC = () => {
               </div>
 
               {/* Interventions */}
-              <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+              <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
                 <h3 className="text-sm font-bold text-jal-deep">{t.digitalTwin.interventionsTitle}</h3>
                 <div className="space-y-2.5">
                   {simResult.interventions.map((iv, idx) => (
@@ -368,7 +368,7 @@ export const DigitalTwinPage: React.FC = () => {
 
           {/* Connected Reservoirs Table */}
           {twinData?.water_bodies && (
-            <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+            <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
               <h3 className="text-sm font-bold text-jal-deep">{t.digitalTwin.reservoirsTitle}</h3>
               <div className="overflow-x-auto">
                 <table className="jal-table w-full text-left text-xs">
@@ -398,7 +398,7 @@ export const DigitalTwinPage: React.FC = () => {
           )}
 
           {/* Transparent Assumptions */}
-          <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-2">
+          <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-2">
             <div className="flex items-center gap-2 text-sm font-bold text-jal-deep">
               <Info className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
               <h3>{t.digitalTwin.assumptionsTitle}</h3>
@@ -412,7 +412,7 @@ export const DigitalTwinPage: React.FC = () => {
 
           {/* Saved History */}
           {twinData?.saved_scenarios?.length > 0 && (
-            <div className="rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-3">
+            <div className="rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-3">
               <h3 className="text-sm font-bold text-jal-deep">{t.digitalTwin.savedScenariosTitle}</h3>
               <div className="overflow-x-auto">
                 <table className="jal-table w-full text-left text-xs">

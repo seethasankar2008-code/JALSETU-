@@ -273,7 +273,7 @@ export const VisionLabPage: React.FC = () => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-semibold text-jal-navy hover:bg-jal-ice"
+              className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-semibold text-jal-navy hover:bg-jal-ice"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.vision.printReport}</span>
@@ -298,7 +298,7 @@ export const VisionLabPage: React.FC = () => {
       {/* Main Capture + Report Workspace */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Capture & Upload Controls */}
-        <section className="lg:col-span-5 rounded-lg border border-jal-border bg-white p-5 shadow-card space-y-4 h-fit">
+        <section className="lg:col-span-5 rounded-md border border-jal-border bg-jal-card p-5 shadow-card space-y-4 h-fit">
           {/* Mode Tabs */}
           <div role="tablist" className="grid grid-cols-2 gap-1.5 rounded-md border border-jal-border bg-jal-ice p-1">
             <button
@@ -310,7 +310,7 @@ export const VisionLabPage: React.FC = () => {
                 setCameraMsg(null);
               }}
               className={`inline-flex items-center justify-center gap-1.5 rounded px-3 py-2 text-xs font-semibold transition-colors ${
-                tab === 'camera' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-white'
+                tab === 'camera' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-jal-card'
               }`}
             >
               <Camera className="h-3.5 w-3.5" aria-hidden="true" />
@@ -325,7 +325,7 @@ export const VisionLabPage: React.FC = () => {
                 setTab('upload');
               }}
               className={`inline-flex items-center justify-center gap-1.5 rounded px-3 py-2 text-xs font-semibold transition-colors ${
-                tab === 'upload' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-white'
+                tab === 'upload' ? 'bg-jal-deep text-white' : 'text-jal-navy hover:bg-jal-card'
               }`}
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,8 +345,8 @@ export const VisionLabPage: React.FC = () => {
                   key={val}
                   className={`flex items-center gap-2 rounded-md border px-3 py-2 text-xs cursor-pointer transition-colors ${
                     sourceType === val
-                      ? 'border-jal-ocean bg-sky-50 text-jal-deep font-semibold'
-                      : 'border-jal-border bg-white text-jal-navy hover:bg-jal-ice'
+                      ? 'border-jal-ocean bg-jal-secondary text-jal-deep font-semibold'
+                      : 'border-jal-border bg-jal-card text-jal-navy hover:bg-jal-ice'
                   }`}
                 >
                   <input
@@ -366,7 +366,7 @@ export const VisionLabPage: React.FC = () => {
           {/* Camera Live Preview or Captured/Uploaded Preview */}
           <div className="space-y-2.5">
             {previewUrl ? (
-              <div className="relative overflow-hidden rounded-lg border border-jal-border bg-slate-900">
+              <div className="relative overflow-hidden rounded-md border border-jal-border bg-slate-900">
                 <img
                   src={previewUrl}
                   alt={sampleLabel || 'Selected water sample'}
@@ -381,7 +381,7 @@ export const VisionLabPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleRetake}
-                    className="inline-flex items-center gap-1 rounded-md bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-jal-deep shadow hover:bg-white"
+                    className="inline-flex items-center gap-1 rounded-md bg-jal-card/95 px-2.5 py-1.5 text-xs font-semibold text-jal-deep shadow hover:bg-jal-card"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t.vision.retakePhoto}</span>
@@ -390,7 +390,7 @@ export const VisionLabPage: React.FC = () => {
               </div>
             ) : tab === 'camera' ? (
               <div className="space-y-2.5">
-                <div className="relative overflow-hidden rounded-lg border border-jal-border bg-jal-deep aspect-[4/3] flex items-center justify-center">
+                <div className="relative overflow-hidden rounded-md border border-jal-border bg-jal-deep aspect-[4/3] flex items-center justify-center">
                   <video
                     ref={videoRef}
                     playsInline
@@ -440,7 +440,7 @@ export const VisionLabPage: React.FC = () => {
                           setFacingMode(next);
                           startCamera(next);
                         }}
-                        className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-medium text-jal-navy hover:bg-jal-ice"
+                        className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-medium text-jal-navy hover:bg-jal-ice"
                       >
                         <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t.vision.switchCamera}</span>
@@ -448,7 +448,7 @@ export const VisionLabPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={stopCamera}
-                        className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-medium text-jal-navy hover:bg-jal-ice"
+                        className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-medium text-jal-navy hover:bg-jal-ice"
                       >
                         <CameraOff className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t.vision.stopCamera}</span>
@@ -462,7 +462,7 @@ export const VisionLabPage: React.FC = () => {
                 <label htmlFor="vision-file-input" className="block text-xs font-semibold text-jal-navy">
                   {t.vision.uploadLabel}
                 </label>
-                <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-jal-border bg-jal-ice/60 p-6 text-center">
+                <div className="flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-jal-border bg-jal-ice/60 p-6 text-center">
                   <Upload className="h-7 w-7 text-jal-ocean" aria-hidden="true" />
                   <input
                     id="vision-file-input"
@@ -487,7 +487,7 @@ export const VisionLabPage: React.FC = () => {
                 id="vis-region"
                 value={regionId}
                 onChange={(e) => setRegionId(e.target.value)}
-                className="w-full rounded-md border border-jal-border bg-white px-3 py-2"
+                className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2"
               >
                 <option value="">{t.common.filterAll}</option>
                 {regions.map((r) => (
@@ -535,7 +535,7 @@ export const VisionLabPage: React.FC = () => {
 
           {/* Progress steps */}
           {analyzing && (
-            <div role="status" aria-live="polite" className="rounded-md border border-sky-200 bg-sky-50/70 p-3 space-y-1.5 text-xs">
+            <div role="status" aria-live="polite" className="rounded-md border border-sky-200 bg-jal-secondary p-3 space-y-1.5 text-xs">
               <div className="font-semibold text-jal-deep">{t.vision.progressTitle}</div>
               {[t.vision.stepValidate, t.vision.stepExtract, t.vision.stepClassify, t.vision.stepReport].map((lbl, idx) => (
                 <div key={lbl} className={`flex items-center gap-2 ${progressStep > idx ? 'text-jal-deep font-medium' : 'text-jal-slate'}`}>
@@ -563,25 +563,25 @@ export const VisionLabPage: React.FC = () => {
 
           {/* Quality Rejected Card */}
           {rejectedQuality && (
-            <div className="rounded-lg border border-red-300 bg-red-50 p-5 space-y-4">
+            <div className="rounded-md border border-red-300 bg-red-50 p-5 space-y-4">
               <div className="flex items-start gap-2.5">
                 <AlertTriangle className="h-5 w-5 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h2 className="text-base font-bold text-red-950">{t.vision.qualityRejectedTitle}</h2>
                   <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
-                    <div className="rounded bg-white border border-red-200 p-2">
+                    <div className="rounded bg-jal-card border border-red-200 p-2">
                       <div className="text-jal-slate">{t.vision.blurScoreLabel}</div>
                       <div className="font-mono font-bold text-red-900">{rejectedQuality.metrics.blur_laplacian_var ?? '—'}</div>
                     </div>
-                    <div className="rounded bg-white border border-red-200 p-2">
+                    <div className="rounded bg-jal-card border border-red-200 p-2">
                       <div className="text-jal-slate">{t.vision.luminanceLabel}</div>
                       <div className="font-mono font-bold text-red-900">{rejectedQuality.metrics.mean_luminance_0_255 ?? '—'}</div>
                     </div>
-                    <div className="rounded bg-white border border-red-200 p-2">
+                    <div className="rounded bg-jal-card border border-red-200 p-2">
                       <div className="text-jal-slate">{t.vision.shadowClipLabel}</div>
                       <div className="font-mono font-bold text-red-900">{rejectedQuality.metrics.clipped_shadow_pct ?? '—'}%</div>
                     </div>
-                    <div className="rounded bg-white border border-red-200 p-2">
+                    <div className="rounded bg-jal-card border border-red-200 p-2">
                       <div className="text-jal-slate">{t.vision.highlightClipLabel}</div>
                       <div className="font-mono font-bold text-red-900">{rejectedQuality.metrics.clipped_highlight_pct ?? '—'}%</div>
                     </div>
@@ -590,7 +590,7 @@ export const VisionLabPage: React.FC = () => {
               </div>
               <div className="space-y-2">
                 {rejectedQuality.issues.map((iss) => (
-                  <div key={iss.code} className="rounded-md border border-red-200 bg-white p-3 text-xs space-y-1">
+                  <div key={iss.code} className="rounded-md border border-red-200 bg-jal-card p-3 text-xs space-y-1">
                     <div className="font-semibold text-red-950">{pickText(iss.message_en, iss.message_ta)}</div>
                     <div className="text-jal-slate">{pickText(iss.guidance_en, iss.guidance_ta)}</div>
                   </div>
@@ -601,7 +601,7 @@ export const VisionLabPage: React.FC = () => {
 
           {/* Full Screening Report */}
           {activeReport ? (
-            <div className="rounded-lg border border-jal-border bg-white shadow-card overflow-hidden">
+            <div className="rounded-md border border-jal-border bg-jal-card shadow-card overflow-hidden">
               <div className="border-b border-jal-border bg-jal-ice/80 px-5 py-4 flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="text-xs font-medium text-jal-slate">{t.vision.reportTitle}</div>
@@ -629,7 +629,7 @@ export const VisionLabPage: React.FC = () => {
                     <img
                       src={activeReport.image_url}
                       alt={activeReport.sample_label || activeReport.scan_code}
-                      className="aspect-[4/3] w-full rounded-md border border-jal-border object-cover bg-slate-100"
+                      className="aspect-[4/3] w-full rounded-md border border-jal-border object-cover bg-jal-secondary"
                     />
                     {activeReport.sample_label && (
                       <div className="mt-1.5 text-xs font-medium text-jal-navy">{activeReport.sample_label}</div>
@@ -639,7 +639,7 @@ export const VisionLabPage: React.FC = () => {
                     <div>
                       <div className="text-[11px] font-semibold text-jal-slate uppercase tracking-wide">{t.vision.classificationTitle}</div>
                       <div className="mt-1">
-                        <span className={`inline-flex rounded-md border px-3 py-1.5 text-sm font-bold ${CLASS_STYLES[activeReport.predicted_class || ''] || 'bg-slate-100 text-slate-800 border-slate-300'}`}>
+                        <span className={`inline-flex rounded-md border px-3 py-1.5 text-sm font-bold ${CLASS_STYLES[activeReport.predicted_class || ''] || 'bg-jal-secondary text-slate-800 border-slate-300'}`}>
                           {t.vision.classes[activeReport.predicted_class || ''] || activeReport.predicted_class || '—'}
                         </span>
                       </div>
@@ -686,7 +686,7 @@ export const VisionLabPage: React.FC = () => {
                             <span className="text-jal-navy">{t.vision.classes[cls] || cls}</span>
                             <span className="font-mono font-semibold text-jal-deep">{formatNumber(val, lang, 1)}</span>
                           </div>
-                          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-jal-secondary">
                             <div
                               className="h-full rounded-full bg-jal-ocean transition-all"
                               style={{ width: `${Math.max(2, Math.min(100, val))}%` }}
@@ -792,7 +792,7 @@ export const VisionLabPage: React.FC = () => {
                         ))}
                       </ul>
                     </div>
-                    <div className="md:col-span-2 rounded-md border border-sky-200 bg-sky-50/70 p-3.5 space-y-1.5">
+                    <div className="md:col-span-2 rounded-md border border-sky-200 bg-jal-secondary p-3.5 space-y-1.5">
                       <h3 className="font-bold text-jal-deep flex items-center gap-1.5">
                         <FlaskConical className="h-4 w-4 text-jal-ocean" aria-hidden="true" />
                         <span>{t.vision.recommendedTestsTitle}</span>
@@ -824,7 +824,7 @@ export const VisionLabPage: React.FC = () => {
             </div>
           ) : (
             !rejectedQuality && (
-              <div className="rounded-lg border border-dashed border-jal-border bg-white p-10 text-center space-y-2">
+              <div className="rounded-md border border-dashed border-jal-border bg-jal-card p-10 text-center space-y-2">
                 <ScanEye className="h-10 w-10 text-jal-ocean/70 mx-auto" aria-hidden="true" />
                 <h2 className="text-base font-semibold text-jal-deep">{t.vision.reportTitle}</h2>
                 <p className="text-xs text-jal-slate max-w-md mx-auto leading-relaxed">
@@ -848,7 +848,7 @@ export const VisionLabPage: React.FC = () => {
               aria-label={t.vision.sourceLabel}
               value={historyFilter}
               onChange={(e) => setHistoryFilter(e.target.value)}
-              className="rounded-md border border-jal-border bg-white px-3 py-1.5 text-xs"
+              className="rounded-md border border-jal-border bg-jal-card px-3 py-1.5 text-xs"
             >
               <option value="">{t.vision.historyFilterAll}</option>
               <option value="surface_water">{t.vision.surfaceWater}</option>
@@ -857,7 +857,7 @@ export const VisionLabPage: React.FC = () => {
             <button
               type="button"
               onClick={loadHistory}
-              className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-white px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-jal-ice"
+              className="inline-flex items-center gap-1 rounded-md border border-jal-border bg-jal-card px-2.5 py-1.5 text-xs font-medium text-jal-navy hover:bg-jal-ice"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.common.refresh}</span>
@@ -870,7 +870,7 @@ export const VisionLabPage: React.FC = () => {
         ) : history.length === 0 ? (
           <EmptyState description={t.vision.historyEmpty} />
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-jal-border bg-white shadow-card">
+          <div className="overflow-x-auto rounded-md border border-jal-border bg-jal-card shadow-card">
             <table className="jal-table w-full text-left text-xs">
               <thead className="border-b border-jal-border">
                 <tr>
@@ -903,7 +903,7 @@ export const VisionLabPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openHistoryReport(item.id)}
-                        className="rounded border border-jal-ocean/40 bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-jal-deep hover:bg-sky-100"
+                        className="rounded border border-jal-ocean/40 bg-jal-secondary px-2.5 py-1 text-[11px] font-semibold text-jal-deep hover:bg-jal-sidebar"
                       >
                         {t.vision.viewReport}
                       </button>

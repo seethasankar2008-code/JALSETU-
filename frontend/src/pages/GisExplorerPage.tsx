@@ -55,7 +55,7 @@ export const GisExplorerPage: React.FC = () => {
           <button
             type="button"
             onClick={loadFeatures}
-            className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-white px-3 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice"
+            className="inline-flex items-center gap-1.5 rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs font-semibold text-jal-deep hover:bg-jal-ice"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.common.refresh}</span>
@@ -64,14 +64,14 @@ export const GisExplorerPage: React.FC = () => {
       />
 
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 gap-3 rounded-lg border border-jal-border bg-white p-4 shadow-card sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-md border border-jal-border bg-jal-card p-4 shadow-card sm:grid-cols-3">
         <div>
           <label htmlFor="gis-region" className="block text-xs font-medium text-jal-slate mb-1">{t.common.region}</label>
           <select
             id="gis-region"
             value={regionId}
             onChange={(e) => setRegionId(e.target.value)}
-            className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-xs text-jal-navy"
+            className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs text-jal-navy"
           >
             <option value="">{t.common.filterAll}</option>
             {regions.map((r) => (
@@ -85,7 +85,7 @@ export const GisExplorerPage: React.FC = () => {
             id="gis-cat"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-xs text-jal-navy"
+            className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs text-jal-navy"
           >
             <option value="">{t.common.filterAll}</option>
             {Object.entries(t.categories).map(([k, label]) => (
@@ -99,7 +99,7 @@ export const GisExplorerPage: React.FC = () => {
             id="gis-status"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="w-full rounded-md border border-jal-border bg-white px-3 py-2 text-xs text-jal-navy"
+            className="w-full rounded-md border border-jal-border bg-jal-card px-3 py-2 text-xs text-jal-navy"
           >
             <option value="">{t.common.filterAll}</option>
             {['submitted', 'under_review', 'verified', 'assigned', 'in_progress', 'resolved', 'rejected', 'reopened'].map((s) => (
