@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .database import Base, SessionLocal, engine
-from .routers import admin, auth, authority, intelligence, public, reports
+from .routers import admin, auth, authority, intelligence, public, reports, vision
 from .seed import seed_database
 
 
@@ -43,6 +43,7 @@ app.include_router(reports.router)
 app.include_router(intelligence.router)
 app.include_router(authority.router)
 app.include_router(admin.router)
+app.include_router(vision.router)
 
 
 @app.get("/api/health")

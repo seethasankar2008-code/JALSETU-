@@ -8,6 +8,7 @@ import { AboutPage } from './pages/AboutPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { GisExplorerPage } from './pages/GisExplorerPage';
 import { DigitalTwinPage } from './pages/DigitalTwinPage';
+import { VisionLabPage } from './pages/VisionLabPage';
 import { WaterIntelligencePage } from './pages/WaterIntelligencePage';
 import { ReportIssuePage } from './pages/ReportIssuePage';
 import { TrackReportPage } from './pages/TrackReportPage';
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/gis" element={<GisExplorerPage />} />
               <Route path="/digital-twin" element={<DigitalTwinPage />} />
+              <Route path="/vision" element={<VisionLabPage />} />
               <Route path="/intelligence" element={<WaterIntelligencePage />} />
               <Route path="/report" element={<ReportIssuePage />} />
               <Route path="/track" element={<TrackReportPage />} />

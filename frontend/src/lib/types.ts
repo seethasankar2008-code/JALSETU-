@@ -88,6 +88,86 @@ export interface AIAssessmentItem {
   created_at: string;
 }
 
+export interface VisionQualityIssue {
+  code: string;
+  severity: 'reject' | 'warning';
+  message_en: string;
+  message_ta: string;
+  guidance_en: string;
+  guidance_ta: string;
+}
+
+export interface VisionQualityResult {
+  status: 'pass' | 'warning' | 'rejected';
+  is_usable: boolean;
+  metrics: Record<string, number>;
+  issues: VisionQualityIssue[];
+}
+
+export interface VisionScanReport {
+  id: number;
+  scan_code: string;
+  region_id?: number | null;
+  region_name_en?: string | null;
+  region_name_ta?: string | null;
+  source_type: 'surface_water' | 'groundwater';
+  capture_mode: 'camera' | 'upload';
+  sample_label: string;
+  container_notes: string;
+  image_url: string;
+  original_filename: string;
+  file_size_bytes: number;
+  quality_status: 'pass' | 'warning' | 'rejected';
+  quality?: VisionQualityResult;
+  features?: {
+    rgb: Record<string, any>;
+    hsv: Record<string, number>;
+    lab: Record<string, number>;
+    brightness_contrast: Record<string, number>;
+    texture: Record<string, number>;
+    particles: Record<string, any>;
+    clarity: { relative_clarity_index_0_100: number; is_measured_ntu: boolean; note: string };
+    surface: Record<string, any>;
+    roi_note: string;
+  };
+  predicted_class: string | null;
+  classifier_name: string;
+  classifier_version: string;
+  model_status: string;
+  is_trained_ml_model: boolean;
+  confidence_score: number | null;
+  classification?: {
+    predicted_class: string;
+    confidence_score: number | null;
+    is_trained_ml_model: boolean;
+    model_status: string;
+    classifier_name: string;
+    classifier_version: string;
+    heuristic_scores_note: string;
+    class_scores_heuristic: Record<string, number>;
+    observations_en: string[];
+    observations_ta: string[];
+    potential_concerns_en: string[];
+    potential_concerns_ta: string[];
+    recommended_tests_en: string[];
+    recommended_tests_ta: string[];
+  };
+  optional_ai?: {
+    provider: string;
+    model_name: string;
+    execution_status: string;
+    summary_en: string;
+    summary_ta: string;
+    error_message?: string | null;
+  };
+  limitations_en?: string;
+  limitations_ta?: string;
+  opencv_version: string;
+  provenance_status: string;
+  relative_clarity_index?: number | null;
+  created_at: string;
+}
+
 export interface ReportItem {
   id: number;
   tracking_code: string;

@@ -26,6 +26,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     { to: '/', label: t.nav.home },
     { to: '/gis', label: t.nav.gis },
     { to: '/digital-twin', label: t.nav.digitalTwin },
+    { to: '/vision', label: t.nav.visionLab },
     { to: '/intelligence', label: t.nav.intelligence },
     { to: '/report', label: t.nav.report },
     { to: '/track', label: t.nav.track },
@@ -266,6 +267,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <div className="grid grid-cols-2 gap-1.5">
                   <Link to="/gis" className="text-jal-slate hover:text-jal-ocean">{t.nav.gis}</Link>
                   <Link to="/digital-twin" className="text-jal-slate hover:text-jal-ocean">{t.nav.digitalTwin}</Link>
+                  <Link to="/vision" className="text-jal-slate hover:text-jal-ocean">{t.nav.visionLab}</Link>
                   <Link to="/intelligence" className="text-jal-slate hover:text-jal-ocean">{t.nav.intelligence}</Link>
                   <Link to="/report" className="text-jal-slate hover:text-jal-ocean">{t.nav.report}</Link>
                   <Link to="/track" className="text-jal-slate hover:text-jal-ocean">{t.nav.track}</Link>

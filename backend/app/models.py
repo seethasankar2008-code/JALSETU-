@@ -441,3 +441,43 @@ class SystemConfig(Base):
     description = Column(Text, default="")
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
     __table_args__ = (UniqueConstraint("key", name="uq_system_config_key"),)
+
+
+class VisionScan(Base):
+    __tablename__ = "vision_scans"
+    id = Column(Integer, primary_key=True)
+    scan_code = Column(String(40), unique=True, nullable=False, index=True)
+    region_id = Column(Integer, ForeignKey("regions.id"), nullable=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+
+    source_type = Column(String(32), nullable=False, default="surface_water")  # surface_water | groundwater
+    capture_mode = Column(String(24), nullable=False, default="upload")  # camera | upload
+    sample_label = Column(String(180), default="")
+    container_notes = Column(String(240), default="")
+
+    stored_filename = Column(String(255), nullable=False)
+    original_filename = Column(String(255), nullable=False)
+    content_type = Column(String(80), nullable=False)
+    file_size_bytes = Column(Integer, nullable=False)
+    image_url = Column(String(300), nullable=False)
+
+    quality_status = Column(String(24), nullable=False)  # pass | warning | rejected
+    quality_json = Column(JSON, nullable=False)
+    features_json = Column(JSON, nullable=True)
+
+    predicted_class = Column(String(64), nullable=True, index=True)
+    classifier_name = Column(String(140), default="")
+    classifier_version = Column(String(40), default="")
+    model_status = Column(String(40), default="rule_based_prototype")
+    is_trained_ml_model = Column(Boolean, default=False, nullable=False)
+    confidence_score = Column(Float, nullable=True)  # null unless trained calibrated ML model
+
+    classification_json = Column(JSON, nullable=True)
+    optional_ai_json = Column(JSON, nullable=True)
+    limitations_en = Column(Text, default="")
+    limitations_ta = Column(Text, default="")
+    opencv_version = Column(String(40), default="")
+    provenance_status = Column(String(40), nullable=False, default="estimated")
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False, index=True)
+
+    region = relationship("Region")

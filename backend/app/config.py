@@ -45,3 +45,4 @@ class Settings:
 settings = Settings()
 settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 (settings.UPLOAD_DIR / "reports").mkdir(parents=True, exist_ok=True)
+(settings.UPLOAD_DIR / "vision").mkdir(parents=True, exist_ok=True)
